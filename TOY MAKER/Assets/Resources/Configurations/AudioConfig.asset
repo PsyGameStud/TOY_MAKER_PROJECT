@@ -12,24 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0894f83067e9b074f90d29a1881e50eb, type: 3}
   m_Name: AudioConfig
   m_EditorClassIdentifier: 
-  _mixer: {fileID: 24100000, guid: 72fa507ea75b98640a77bd93dc578d8e, type: 2}
-  _musicGroup: {fileID: 5723890162387190868, guid: 72fa507ea75b98640a77bd93dc578d8e, type: 2}
-  _ambientGroup: {fileID: -4676249842902607388, guid: 72fa507ea75b98640a77bd93dc578d8e, type: 2}
-  _sfxGroup: {fileID: -4987231298923050834, guid: 72fa507ea75b98640a77bd93dc578d8e, type: 2}
-  _uiGroup: {fileID: 0}
-  _masterVolumeParameter: mixerMasterVolume
-  _musicVolumeParameter: audioMusicVolume
-  _ambientVolumeParameter: audioAmbientVolume
-  _sfxVolumeParameter: audioSFXVolume
-  _musicMixOffsetDb: -4
-  _scenes:
+  AudioMixer: {fileID: 24100000, guid: 72fa507ea75b98640a77bd93dc578d8e, type: 2}
+  MusicMixOffsetDb: -4
+  MusicSounds: []
+  AmbientSounds: []
+  Sfx:
     _entries: []
-  _cueMusic:
-    _entries: []
-  _fadeOutDuration: 1.5
-  _fadeInDuration: 2
-  _playlistNextTrackFadeIn: 0.25
-  _sfx:
-    _entries: []
-  _sfxPoolSize: 16
-  _sfxMaxPoolSize: 28
+  SfxPoolSize: 16
+  SfxMaxPoolSize: 28
+  RemotePlayerDistanceScale: 0.6

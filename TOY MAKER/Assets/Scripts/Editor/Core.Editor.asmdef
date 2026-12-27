@@ -2,6 +2,7 @@
     "name": "Core.Editor",
     "rootNamespace": "Core.Editor",
     "references": [
+        "Core.Foundation",
         "Core.DI",
         "Core.Services"
     ],

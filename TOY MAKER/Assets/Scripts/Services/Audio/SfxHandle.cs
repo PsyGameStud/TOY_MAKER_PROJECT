@@ -1,9 +1,6 @@
 namespace Core.Services.Audio
 {
-    /// <summary>
-    /// Ссылка на запущенный SFX: остановить, проверить, звучит ли, менять громкость и тон.
-    /// Голос, отданный другому звуку, старый хэндл уже не трогает — это безопасно.
-    /// </summary>
+    /// <summary>Ссылка на звучащий звук пула: остановить, поменять громкость и высоту. Устаревает, когда голос занят другим звуком.</summary>
     public readonly struct SfxHandle
     {
         public static readonly SfxHandle Invalid = default;
