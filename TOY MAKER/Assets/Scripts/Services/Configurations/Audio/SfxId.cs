@@ -18,6 +18,20 @@ namespace Core.Services.Configurations.Audio
         UI_Window_Close = 103,
         UI_Error = 104,
 
-        // Gameplay — 200+ (добавляйте свои группы)
+        // Мастерская — 200
+        Craft_Grab = 200,
+        Craft_Drop = 201,
+        Craft_Cut = 202,
+        Craft_CutDone = 203,
+        Craft_Punch = 204,
+        Craft_Stitch = 205,
+        Craft_ThreadPull = 206,
+        Craft_SeamClosed = 207,
+        Craft_Unpick = 208,
+        Craft_Attach = 209,
+        Craft_Dye = 210,
+        Craft_Accessory = 211,
+        Craft_Stamp = 212,
+        Craft_Finished = 213,
     }
 }

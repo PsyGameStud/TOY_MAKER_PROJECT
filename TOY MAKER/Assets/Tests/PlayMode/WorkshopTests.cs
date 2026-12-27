@@ -1,0 +1,226 @@
+using System;
+using System.Collections;
+using System.Linq;
+using Core.DI;
+using Core.Services.SceneLoader;
+using Core.Services.Windows;
+using Game.UI.Windows.Workshop;
+using Game.Workshop;
+using Game.Workshop.Stages;
+using NUnit.Framework;
+using Toys.Model;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+using PointerState = Game.Workshop.PointerState;
+
+namespace Core.Tests
+{
+    /// <summary>Игрушка от раскроя до клейма: робот водит мышью и проходит все этапы.</summary>
+    public class WorkshopTests
+    {
+        private const float FRAME = 1f / 60f;
+
+        private WorkshopFlow _flow;
+        private RobotPointer _robot;
+        private RenderTexture _screen;
+
+        /// <summary>Вызывается каждый кадр прохождения — для съёмки кадров вручную.</summary>
+        internal static Action<WorkshopFlow> Observer;
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Time.captureDeltaTime = 0f;
+            if (_flow != null)
+                _flow.Bench.Camera.targetTexture = null;
+            if (_screen != null)
+                Object.Destroy(_screen);
+            yield return GameBoot.Await(Container.Resolve<SceneLoadService>().LoadScene(SceneName.MainMenu, false));
+        }
+
+        private IEnumerator Open()
+        {
+            yield return GameBoot.EnsureBooted();
+            yield return GameBoot.Await(Container.Resolve<SceneLoadService>().LoadScene(SceneName.Workshop, false));
+            yield return GameBoot.WaitFor(() => Object.FindAnyObjectByType<WorkshopFlow>()?.Stage != null, "the first stage");
+
+            _flow = Object.FindAnyObjectByType<WorkshopFlow>();
+            // Размер экрана в batch-режиме произвольный — фиксируем.
+            _screen = new RenderTexture(1600, 900, 24) { antiAliasing = 4 };
+            _flow.Bench.Camera.targetTexture = _screen;
+            _robot = new RobotPointer(_flow, 26f);
+            _flow.Pointer = _robot;
+            Time.captureDeltaTime = FRAME;
+        }
+
+        private IEnumerator Until(Func<bool> condition, string what, float gameSeconds)
+        {
+            float start = Time.time;
+            while (!condition())
+            {
+                Observer?.Invoke(_flow);
+                if (Time.time - start > gameSeconds)
+                    Assert.Fail($"{what}: not finished in {gameSeconds}s of game time, stage '{_flow.Stage?.Id}', progress {_flow.Stage?.Progress:0.00}, hint '{_flow.Stage?.Hint}'.");
+                yield return null;
+            }
+        }
+
+        [UnityTest, Timeout(170000)]
+        public IEnumerator Robot_MakesWholeToy()
+        {
+            yield return Open();
+            ToyBlueprint blueprint = _flow.Session.Blueprint;
+            ToyState state = _flow.Session.State;
+            float started = Time.time;
+
+            yield return Until(() => _flow.Stage is PunchStage, "Cutting", 240f);
+            Assert.That(state.Patterns.Count(pattern => !string.IsNullOrEmpty(pattern.Leather)), Is.EqualTo(blueprint.GetPatterns().Count));
+
+            yield return Until(() => _flow.Stage is SewStage, "Punching", 240f);
+            Assert.That(state.Patterns.All(pattern => pattern.Holes.Length > 0), Is.True);
+
+            yield return Until(() => _flow.Stage is AssembleStage, "Sewing", 400f);
+            Assert.That(state.Parts.Count(part => part.Seam.IsSewn), Is.EqualTo(blueprint.Parts.Count));
+
+            yield return Until(() => _flow.Stage is FinishStage, "Assembling", 300f);
+            Assert.That(state.Parts.Count(part => part.Attached), Is.EqualTo(blueprint.Parts.Count - 1));
+            Assert.That(state.Parts.Where(part => part.Attached).All(part => part.Joint.Offsets.Length >= 6), Is.True, "Every joint must be sewn around.");
+
+            var finish = (FinishStage)_flow.Stage;
+            yield return Until(() => finish.Toy != null, "Toy", 5f);
+            yield return Click(HeadPoint(finish, 0.28f, 0.1f));
+            yield return Click(HeadPoint(finish, -0.28f, 0.1f));
+            Assert.That(state.Accessories, Has.Count.EqualTo(2));
+
+            finish.SelectTab(0);
+            yield return Click(HeadPoint(finish, 0f, 0f));
+            Assert.That(state.GetPart("Head").EdgeDye, Is.Not.Empty);
+
+            finish.SelectTab(2);
+            yield return Click(HeadPoint(finish, 0f, -1.3f));
+            yield return Until(() => state.Stamp.IsPlaced, "Stamp", 3f);
+            Debug.Log($"[WorkshopTests] Toy made in {Time.time - started:0} s of game time, quality {state.Quality:0.00}.");
+
+            // Состояние переживает сохранение.
+            var restored = JsonUtility.FromJson<ToyState>(JsonUtility.ToJson(state));
+            Assert.That(restored.Quality, Is.EqualTo(state.Quality).Within(0.001f));
+
+            finish.Finish();
+            yield return GameBoot.WaitFor(() => Container.Resolve<WindowService>().IsOpened<ResultWindow>(), "the result window");
+            yield return Until(() => _flow.Stage == null, "Finish", 2f);
+            float end = Time.time;
+            yield return Until(() => Time.time - end > 2f, "Result", 3f);
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator Unpick_StartsSeamAgain()
+        {
+            yield return Open();
+            CraftSession session = _flow.Session;
+            foreach (string pattern in session.Blueprint.GetPatterns())
+                session.State.GetPattern(pattern).Leather = session.Leathers[0].Id;
+            _flow.Begin(session, new SewStage(new() { "Horn_R", "Horn_L" }));
+
+            var sew = (SewStage)_flow.Stage;
+            Assert.That(sew.CanUnpick, Is.False);
+            yield return Until(() => session.State.GetPart("Horn_R").Seam.IsSewn, "First horn", 40f);
+            Assert.That(sew.CanUnpick, Is.True);
+            sew.Unpick();
+            Assert.That(session.State.GetPart("Horn_R").Seam.IsSewn, Is.False);
+            yield return Until(() => _flow.Stage == null, "Both horns again", 80f);
+            Assert.That(session.State.GetPart("Horn_L").Seam.IsSewn, Is.True);
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator ShakyHand_StillFinishes_ButSeamIsWorse()
+        {
+            yield return Open();
+            CraftSession session = OneSeam("Horn_R");
+            yield return Until(() => _flow.Stage == null, "Steady seam", 40f);
+            float steady = session.State.GetPart("Horn_R").Seam.Evenness;
+
+            session = OneSeam("Horn_R");
+            _robot.Shake = 120f;
+            yield return Until(() => _flow.Stage == null, "Shaky seam", 60f);
+            float shaky = session.State.GetPart("Horn_R").Seam.Evenness;
+            Debug.Log($"[WorkshopTests] Evenness: steady {steady:0.00}, shaky {shaky:0.00}.");
+            Assert.That(shaky, Is.LessThan(steady - 0.05f));
+        }
+
+        /// <summary>Тот же шов, но через настоящую мышь Input System, а не через подмену ввода.</summary>
+        [UnityTest, Timeout(60000)]
+        public IEnumerator RealMouse_SewsSeam()
+        {
+            yield return Open();
+            _flow.Bench.Camera.targetTexture = null;
+            InputSettings.BackgroundBehavior behavior = InputSystem.settings.backgroundBehavior;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            // Без фокуса на Game View редактор забирает ввод себе.
+            InputSettings.EditorInputBehaviorInPlayMode editorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            var mouse = InputSystem.AddDevice<Mouse>("Robot Mouse");
+            try
+            {
+                _flow.Pointer = new MousePointer();
+                CraftSession session = OneSeam("Horn_R");
+                PointerState hand = default;
+                yield return Until(() =>
+                {
+                    if (_flow.Stage != null && _flow.Stage.Guide(hand, out PointerState next))
+                        hand = new PointerState { Position = Vector2.MoveTowards(hand.Position, next.Position, 12f), Pressed = next.Pressed };
+                    else
+                        hand.Pressed = false;
+                    mouse.MakeCurrent();
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = hand.Position }.WithButton(MouseButton.Left, hand.Pressed));
+                    return _flow.Stage == null;
+                }, "Seam by mouse", 60f);
+                Assert.That(session.State.GetPart("Horn_R").Seam.IsSewn, Is.True);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.settings.backgroundBehavior = behavior;
+                InputSystem.settings.editorInputBehaviorInPlayMode = editorBehavior;
+            }
+        }
+
+        private CraftSession OneSeam(string part)
+        {
+            var session = new CraftSession(_flow.Session?.Blueprint ?? Container.Resolve<WorkshopCatalog>().Blueprints[0], Container.Resolve<WorkshopCatalog>());
+            foreach (string pattern in session.Blueprint.GetPatterns())
+                session.State.GetPattern(pattern).Leather = session.Leathers[0].Id;
+            _flow.Begin(session, new SewStage(new() { part }));
+            return session;
+        }
+
+        private Vector2 HeadPoint(FinishStage finish, float x, float y)
+        {
+            // Лицо фигуры повёрнуто к камере: +X головы — слева на экране.
+            Transform head = finish.Toy.Parts["Head"].transform;
+            return _flow.Bench.ToScreen(head.TransformPoint(new Vector3(x, y, 0.5f)));
+        }
+
+        private IEnumerator Click(Vector2 at)
+        {
+            int phase = 0;
+            _robot.Override = current =>
+            {
+                var next = new PointerState { Position = at };
+                if (phase == 0 && Vector2.Distance(current.Position, at) < 1f)
+                    phase = 1;
+                else if (phase is 1 or 2)
+                {
+                    next.Pressed = phase == 1;
+                    phase++;
+                }
+
+                return next;
+            };
+            yield return Until(() => phase >= 3, "Click", 10f);
+            _robot.Override = null;
+        }
+    }
+}

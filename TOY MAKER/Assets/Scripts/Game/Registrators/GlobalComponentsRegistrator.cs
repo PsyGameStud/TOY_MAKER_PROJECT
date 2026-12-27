@@ -3,6 +3,7 @@ using Core.Services.Audio;
 using Core.Services.Coroutines;
 using Core.Services.EventBus;
 using Core.Services.Input;
+using Core.Services.Localization;
 using Core.Services.SceneLoader;
 using Core.Services.Windows;
 using Game.UI.Windows.Loading;
@@ -29,6 +30,7 @@ namespace Game.Registrators
             RegisterNonMonoService<SceneLoadService>(new SceneLoadService());
             RegisterNonMonoService<ILoadingScreen>(new WindowLoadingScreen<LoadingWindow>());
             RegisterNonMonoService<EventBusService>(new EventBusService());
+            RegisterNonMonoService<LocalizationService>(new LocalizationService());
         }
     }
 }

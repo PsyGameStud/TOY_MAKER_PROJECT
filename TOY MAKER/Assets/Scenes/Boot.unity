@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9a657dcc3928ba4198350053cec343c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _firstScene: 1
 --- !u!4 &648790374
 Transform:
   m_ObjectHideFlags: 0
@@ -195,6 +196,8 @@ MonoBehaviour:
   _scopeType: 1
   _windowConfig: {fileID: 11400000, guid: 7365980bc1ae48c4a9879256f10355ce, type: 2}
   _audioConfig: {fileID: 11400000, guid: 2585a2bfefbe40949a456d55b35bb689, type: 2}
+  _localizationConfig: {fileID: 11400000, guid: 72604cfcaf0280140afc6070bcf31890, type: 2}
+  _workshopCatalog: {fileID: 11400000, guid: ea31aa13309923a4fa5dc8acd8a0ba1b, type: 2}
 --- !u!4 &1123300125
 Transform:
   m_ObjectHideFlags: 0

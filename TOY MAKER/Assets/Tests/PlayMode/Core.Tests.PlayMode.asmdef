@@ -7,7 +7,9 @@
         "Core.UI",
         "Core.Services",
         "Game",
+        "Toys",
         "UniTask",
+        "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

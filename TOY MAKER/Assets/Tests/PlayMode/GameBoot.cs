@@ -1,5 +1,6 @@
 using System.Collections;
 using Core.DI;
+using Core.Services.SceneLoader;
 using Core.Services.Windows;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
@@ -32,6 +33,8 @@ namespace Core.Tests
             yield return Await(Container.WaitUntilReady(), out var ready);
 
             Assert.That(ready.Value, Is.True, "Services failed: " + Container.DescribeFailedServices());
+            // Меню уже активно, но загрузочное окно ещё закрывается — для загрузчика это та же загрузка.
+            yield return WaitFor(() => !Container.Resolve<SceneLoadService>().IsLoading, "the boot loading to finish");
             IsBooted = true;
         }
 

@@ -14,6 +14,8 @@ namespace Core.Services.SceneLoader
         Boot = 0,
         /// <summary>Assets/Scenes/MainMenu.unity</summary>
         MainMenu = 1,
+        /// <summary>Assets/Scenes/Workshop.unity</summary>
+        Workshop = 2,
     }
 
     public static class SceneNameExtensions

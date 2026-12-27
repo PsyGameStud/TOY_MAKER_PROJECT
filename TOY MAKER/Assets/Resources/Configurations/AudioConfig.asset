@@ -17,7 +17,41 @@ MonoBehaviour:
   MusicSounds: []
   AmbientSounds: []
   Sfx:
-    _entries: []
+    _entries:
+    - Key: 100
+      Value: {fileID: 11400000, guid: 56a83c9e6d71c93428003fc8b49348b7, type: 2}
+    - Key: 101
+      Value: {fileID: 11400000, guid: b2a9a70e4b34b3a46bce7abd6aec0f3d, type: 2}
+    - Key: 104
+      Value: {fileID: 11400000, guid: a23bea16db7accb498d49acd6f11faf3, type: 2}
+    - Key: 200
+      Value: {fileID: 11400000, guid: a1c624743fb734741a6a1c269beb1d85, type: 2}
+    - Key: 201
+      Value: {fileID: 11400000, guid: c3614144251b899418bb87bdf003dd90, type: 2}
+    - Key: 202
+      Value: {fileID: 11400000, guid: 9a1bb73c44482b246adaea6c284b8154, type: 2}
+    - Key: 203
+      Value: {fileID: 11400000, guid: 2ea9b5912eb68764a8fefa68da8367da, type: 2}
+    - Key: 204
+      Value: {fileID: 11400000, guid: f8f9497db957c60458ea90ad07ec32e9, type: 2}
+    - Key: 205
+      Value: {fileID: 11400000, guid: 2c514f0c75df1e34b87df63b75232b40, type: 2}
+    - Key: 206
+      Value: {fileID: 11400000, guid: 08b9a86916601794faa8ca5f2632d21d, type: 2}
+    - Key: 207
+      Value: {fileID: 11400000, guid: dd5f254d60aedeb4f8d3e2cbe21345e4, type: 2}
+    - Key: 208
+      Value: {fileID: 11400000, guid: 9ffa81aaaca2cd8458de849a685b545e, type: 2}
+    - Key: 209
+      Value: {fileID: 11400000, guid: 8f692432d7d242143b166ff8ca050b4e, type: 2}
+    - Key: 210
+      Value: {fileID: 11400000, guid: ab5b0b9c541e4a349b2726ad3a9db6cc, type: 2}
+    - Key: 211
+      Value: {fileID: 11400000, guid: 620dddb4075941b46b5f44a0f9eec959, type: 2}
+    - Key: 212
+      Value: {fileID: 11400000, guid: 3b9f1342f24e9d643aefaeb604b3780f, type: 2}
+    - Key: 213
+      Value: {fileID: 11400000, guid: ade2ef88be3a4e14c8a4defe6b3893d7, type: 2}
   SfxPoolSize: 16
   SfxMaxPoolSize: 28
   RemotePlayerDistanceScale: 0.6

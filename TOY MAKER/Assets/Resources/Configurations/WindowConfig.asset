@@ -15,3 +15,10 @@ MonoBehaviour:
   _windows:
   - {fileID: 4413054759758930766, guid: 562a4522f7320234abe36ba09447a069, type: 3}
   - {fileID: 932266073840174450, guid: 72519284f8862d949ae9146777a832e3, type: 3}
+  - {fileID: 5582815060292652814, guid: 9ec66b3ca241f1e49b594b4d213420fb, type: 3}
+  - {fileID: 3755216064631352536, guid: beee7d55997b6074c88bdfe1cc595630, type: 3}
+  _referenceResolution: {x: 1920, y: 1080}
+  _matchWidthOrHeight: 0.5
+  _sceneSortingOrder: 0
+  _sessionSortingOrder: 1
+  _globalSortingOrder: 2

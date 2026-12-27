@@ -1,0 +1,44 @@
+key	ru	en
+stage.cut	Раскрой	Cut
+stage.punch	Отверстия	Holes
+stage.sew	Шов	Sew
+stage.assemble	Сборка	Assemble
+stage.finish	Отделка	Finish
+hint.cut.place	Перетащи выкройку на кожу. Колёсико — повернуть.	Drag a pattern onto the leather. Scroll to rotate.
+hint.cut.trace	Зажми кнопку и веди нож по линии.	Hold the button and follow the line with the knife.
+hint.punch	Поставь пробойник на метку и ударь.	Put the punch on the mark and strike.
+hint.sew.stitch	Зажми кнопку и веди иглу вдоль отверстий.	Hold the button and lead the needle along the holes.
+hint.sew.pull	Теперь потяни нить в сторону, пока щель не сойдётся.	Now pull the thread away until the gap closes.
+hint.sew.done	Готово!	Done!
+hint.assemble.place	Приложи часть к фигуре.	Put a part onto the figure.
+hint.assemble.parent	Эту часть пока не к чему пришить.	There is nothing to sew this part to yet.
+hint.assemble.sew	Зажми кнопку и води иглой по кругу.	Hold the button and move the needle in circles.
+hint.finish.edges	Проведи кистью по частям — окрасятся торцы.	Brush over the parts to dye their edges.
+hint.finish.accessories	Посади глаза и украшения. Правая кнопка — повернуть фигуру.	Add eyes and trinkets. Right button turns the figure.
+hint.finish.stamp	Поставь своё клеймо, где захочется.	Leave your maker's mark wherever you like.
+finish.edges	Края	Edges
+finish.accessories	Детали	Trinkets
+finish.stamp	Клеймо	Mark
+button.unpick	Распороть	Unpick
+button.finish	Готово	Finish
+button.again	Сшить ещё	Sew another
+button.menu	В меню	Menu
+leather.tan	Рыжая	Tan
+leather.black	Чёрная	Black
+leather.red	Красная	Red
+thread.cream	Кремовая	Cream
+thread.black	Чёрная	Black
+dye.brown	Коричневая	Brown
+dye.black	Чёрная	Black
+dye.red	Красная	Red
+acc.button_eye	Пуговица	Button
+acc.big_eye	Глаз	Eye
+acc.teeth	Зубы	Teeth
+acc.bow	Бант	Bow
+acc.bell	Бубенчик	Bell
+acc.patch	Заплатка	Patch
+toy.monster	Монстрик	Little monster
+result.title	Готово!	All done!
+result.great	Шов к шву. Прежний мастер бы одобрил.	Seam to seam. The old master would approve.
+result.good	Крепкая работа. Местами криво, зато с характером.	Solid work. A bit crooked, but full of character.
+result.rough	Грубовато. Но он, кажется, доволен.	A little rough. He seems happy about it, though.

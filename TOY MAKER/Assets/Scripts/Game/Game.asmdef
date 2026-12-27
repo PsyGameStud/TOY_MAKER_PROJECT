@@ -2,10 +2,14 @@
     "name": "Game",
     "rootNamespace": "Game",
     "references": [
+        "Core.Foundation",
         "Core.DI",
         "Core.UI",
         "Core.Services",
+        "Toys",
         "UniTask",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
         "UnityEngine.UI"
     ],
     "includePlatforms": [],

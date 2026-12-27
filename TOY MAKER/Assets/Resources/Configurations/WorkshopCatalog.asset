@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3712f3e725a23b4c92eedd7cbb6a5fe, type: 3}
+  m_Name: WorkshopCatalog
+  m_EditorClassIdentifier: Game::Game.Workshop.WorkshopCatalog
+  _blueprints:
+  - {fileID: 11400000, guid: 9502248262f063a42a044844c766407b, type: 2}
+  _leathers:
+  - {fileID: 11400000, guid: 8b06924d73215a14a8b0fbfef89328f7, type: 2}
+  - {fileID: 11400000, guid: 9617cfcd7f04b014fbefd5d47d3bf492, type: 2}
+  - {fileID: 11400000, guid: c319d6a076ed1214ea68ee9fc1bef26d, type: 2}
+  _threads:
+  - {fileID: 11400000, guid: efec56e25a8f3cb40a2d9c9b886ee594, type: 2}
+  - {fileID: 11400000, guid: 7181a97cca7581f458bb85f55b72b865, type: 2}
+  _dyes:
+  - {fileID: 11400000, guid: 2b2616b6733d6de4f875d9f88f869f93, type: 2}
+  - {fileID: 11400000, guid: 8bb4f9e089f204d41b24da45daefd73d, type: 2}
+  - {fileID: 11400000, guid: c1d0d98c2cc004d46a045164c6408fdf, type: 2}
+  _accessories:
+  - {fileID: 11400000, guid: d4800a520ea8e8449b14d30011679d54, type: 2}
+  - {fileID: 11400000, guid: 5cc1c83c4d2410b4ebe1790fb9bce5ea, type: 2}
+  - {fileID: 11400000, guid: c1f84cd9b2b8a0640ba3cb1bd1a72ddb, type: 2}
+  - {fileID: 11400000, guid: 87cb691a94a0a8542b017c83305a41ec, type: 2}
+  - {fileID: 11400000, guid: 2a72dcc5e687c3c44979a7ba0ae662cb, type: 2}
+  - {fileID: 11400000, guid: bc571be9a3364dc4f9d2c2a4f053a03e, type: 2}
+  _holeMaterial: {fileID: 2100000, guid: 32e17ec833fd67e41aa34dfca1098868, type: 2}
+  _rawEdgeMaterial: {fileID: 2100000, guid: 75b49016147666a4a8dbb2fc068a8d23, type: 2}
+  _stampPrefab: {fileID: 8040534849091250223, guid: 2714e06d15b909f4391002770257a1ef, type: 3}

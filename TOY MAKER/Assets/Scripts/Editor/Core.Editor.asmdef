@@ -4,7 +4,8 @@
     "references": [
         "Core.Foundation",
         "Core.DI",
-        "Core.Services"
+        "Core.Services",
+        "Toys"
     ],
     "includePlatforms": [
         "Editor"
