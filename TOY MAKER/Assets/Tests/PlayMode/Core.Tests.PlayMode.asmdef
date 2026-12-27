@@ -1,0 +1,27 @@
+{
+    "name": "Core.Tests.PlayMode",
+    "rootNamespace": "Core.Tests",
+    "references": [
+        "Core.Foundation",
+        "Core.DI",
+        "Core.UI",
+        "Core.Services",
+        "Game",
+        "UniTask",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

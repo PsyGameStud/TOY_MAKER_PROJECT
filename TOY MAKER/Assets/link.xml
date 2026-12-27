@@ -1,0 +1,14 @@
+<!--
+  Защита от Managed Code Stripping (IL2CPP).
+  [Inject]-поля, сеттеры и методы вызываются только через reflection, поэтому линкер
+  считает их неиспользуемыми и при уровне Low и выше может вырезать — инъекция в билде
+  молча пропадёт. Сборки с [Inject]-разметкой сохраняем целиком.
+  Новая сборка проекта с [Inject] — добавьте её сюда.
+-->
+<linker>
+  <assembly fullname="Core.DI" preserve="all"/>
+  <assembly fullname="Core.UI" preserve="all"/>
+  <assembly fullname="Core.Services" preserve="all"/>
+  <assembly fullname="Game" preserve="all"/>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>

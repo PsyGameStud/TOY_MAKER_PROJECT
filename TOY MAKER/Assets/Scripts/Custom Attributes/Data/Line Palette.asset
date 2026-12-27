@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba4e336231bce1a428956c04ccfec520, type: 3}
+  m_Name: Line Palette
+  m_EditorClassIdentifier: Assembly-CSharp-Editor:HornyAttributes:StaticColorPicker/MyClass
+  _default: {r: 0, g: 0, b: 0, a: 0}
+  _alternative: {r: 0, g: 0, b: 0, a: 0}
+  _clear: {r: 0, g: 0, b: 0, a: 0}
+  _white: {r: 0.77, g: 0.77, b: 0.77, a: 1}
+  _black: {r: 0.101960786, g: 0.101960786, b: 0.101960786, a: 1}
+  _gray: {r: 0.4, g: 0.4, b: 0.4, a: 1}
+  _red: {r: 0.6509804, g: 0.25882354, b: 0.25882354, a: 1}
+  _orange: {r: 0.72156864, g: 0.4, b: 0.2509804, a: 1}
+  _yellow: {r: 0.7490196, g: 0.61960787, b: 0.22352943, a: 1}
+  _lime: {r: 0.51883143, g: 0.6509804, b: 0.19529413, a: 1}
+  _green: {r: 0.3019608, g: 0.6, b: 0.3019608, a: 1}
+  _mint: {r: 0.29803923, g: 0.6, b: 0.5254902, a: 1}
+  _cyan: {r: 0.29411766, g: 0.5647059, b: 0.69803923, a: 1}
+  _blue: {r: 0.29583335, g: 0.43333334, b: 0.85, a: 1}
+  _violet: {r: 0.45882356, g: 0.3137255, b: 0.7490196, a: 1}
+  _purple: {r: 0.6392157, g: 0.25882354, b: 0.6509804, a: 1}
+  _magenta: {r: 0.6509804, g: 0.227451, b: 0.43921572, a: 1}
+  _dummy1: 0
+  _dummy2: 0
