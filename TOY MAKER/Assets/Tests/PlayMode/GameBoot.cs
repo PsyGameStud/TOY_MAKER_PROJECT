@@ -1,5 +1,6 @@
 using System.Collections;
 using Core.DI;
+using Core.Services.Saves;
 using Core.Services.SceneLoader;
 using Core.Services.Windows;
 using Cysharp.Threading.Tasks;
@@ -26,6 +27,8 @@ namespace Core.Tests
             if (IsBooted && Container.TryResolve(out WindowService _))
                 yield break;
 
+            // Сохранение игрока тестам трогать нельзя.
+            SaveService.FolderName = "TestSaves";
             if (SceneManager.GetActiveScene().name != MAIN_MENU_SCENE)
                 SceneManager.LoadScene(BOOT_SCENE);
 

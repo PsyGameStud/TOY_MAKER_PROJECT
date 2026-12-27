@@ -58,10 +58,24 @@ namespace Game.Workshop.Stages
             _yaw = 180f;
             Turn(0f);
             _toy.AddPart(Session.Blueprint.Root);
+            foreach (ToyPart part in Session.Blueprint.Parts)
+            {
+                if (IsAttached(part))
+                    _toy.AddPart(part);
+            }
+
+            Physics.SyncTransforms();
+            foreach (ToyPart part in Session.Blueprint.Parts)
+            {
+                if (!IsAttached(part))
+                    continue;
+                JointView joint = _toy.Attach(part);
+                joint.Show(joint.Count, Session.State.GetPart(part.Id).Joint.Offsets);
+            }
 
             foreach (ToyPart part in Session.Blueprint.Parts)
             {
-                if (part == Session.Blueprint.Root)
+                if (part == Session.Blueprint.Root || IsAttached(part))
                     continue;
                 PartView view = ToyView.CreatePart(Bench.Table, Session.Blueprint, part, Session.State, Bench.Catalog);
                 _loose.Add(new LoosePart { Part = part, View = view });
@@ -69,7 +83,11 @@ namespace Game.Workshop.Stages
 
             LayOut();
             SetHint("hint.assemble.place");
+            if (_loose.Count == 0)
+                Complete();
         }
+
+        private bool IsAttached(ToyPart part) => part != Session.Blueprint.Root && Session.State.GetPart(part.Id).Attached;
 
         protected override void Exit()
         {
@@ -287,6 +305,7 @@ namespace Game.Workshop.Stages
             state.Joint = new SeamRecord { Offsets = _offsets, Evenness = Evenness(_offsets) };
             _joint.Show(_joint.Count, _offsets);
             _joint = null;
+            SaveProgress();
             _sewing = null;
             _yaw = 180f;
             Turn(0f);

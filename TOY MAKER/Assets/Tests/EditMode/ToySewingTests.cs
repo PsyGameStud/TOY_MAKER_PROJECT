@@ -139,7 +139,7 @@ namespace Core.Tests
                 Assert.That(table.Get(key, language), Is.Not.Null.And.Not.Empty, $"{key} / {language}");
 
             // Ключи, которые написаны прямо в коде.
-            var used = new Regex("\"((?:hint|stage|finish|result|button)\\.[a-z_.]*[a-z_])\"");
+            var used = new Regex("\"((?:hint|stage|finish|result|button|menu|shelf|shop|hub|talk|order|settings|sew)\\.[a-z_.]*[a-z_])\"");
             foreach (string path in AssetDatabase.FindAssets("t:MonoScript", new[] { "Assets/Scripts/Game" }).Select(AssetDatabase.GUIDToAssetPath))
             foreach (Match match in used.Matches(System.IO.File.ReadAllText(path)))
                 Assert.That(table.Get(match.Groups[1].Value, "ru"), Is.Not.Null, $"{match.Groups[1].Value} in {path}");

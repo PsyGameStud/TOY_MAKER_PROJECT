@@ -4,6 +4,8 @@ using System.Linq;
 using Core.DI;
 using Core.Services.SceneLoader;
 using Core.Services.Windows;
+using Game.Progress;
+using Game.Scenes.Workshop;
 using Game.UI.Windows.Workshop;
 using Game.Workshop;
 using Game.Workshop.Stages;
@@ -41,13 +43,24 @@ namespace Core.Tests
             yield return GameBoot.Await(Container.Resolve<SceneLoadService>().LoadScene(SceneName.MainMenu, false));
         }
 
-        private IEnumerator Open()
+        private IEnumerator Open(string blueprint = "monster")
         {
             yield return GameBoot.EnsureBooted();
-            yield return GameBoot.Await(Container.Resolve<SceneLoadService>().LoadScene(SceneName.Workshop, false));
-            yield return GameBoot.WaitFor(() => Object.FindAnyObjectByType<WorkshopFlow>()?.Stage != null, "the first stage");
+            Container.Resolve<GameProgress>().StartNew();
+            yield return LoadWorkshop();
+            yield return GameBoot.WaitFor(() => Container.Resolve<WindowService>().IsOpened<HubWindow>(), "the hub");
+            Object.FindAnyObjectByType<WorkshopEntryPoint>().StartWork(Container.Resolve<WorkshopCatalog>().GetBlueprint(blueprint), null);
+            TakeControl();
+        }
 
+        private static IEnumerator LoadWorkshop() =>
+            GameBoot.Await(Container.Resolve<SceneLoadService>().LoadScene(SceneName.Workshop, false));
+
+        private void TakeControl()
+        {
             _flow = Object.FindAnyObjectByType<WorkshopFlow>();
+            if (_screen != null)
+                Object.Destroy(_screen);
             // Размер экрана в batch-режиме произвольный — фиксируем.
             _screen = new RenderTexture(1600, 900, 24) { antiAliasing = 4 };
             _flow.Bench.Camera.targetTexture = _screen;
@@ -115,6 +128,42 @@ namespace Core.Tests
             yield return Until(() => Time.time - end > 2f, "Result", 3f);
         }
 
+        /// <summary>На середине каждого этапа выходим из мастерской и возвращаемся: сделанное остаётся.</summary>
+        [UnityTest, Timeout(170000)]
+        public IEnumerator Work_ContinuesAfterReload()
+        {
+            yield return Open("ghost");
+            var progress = Container.Resolve<GameProgress>();
+            foreach (string stage in new[] { "cut", "punch", "sew", "assemble" })
+            {
+                yield return Until(() => _flow.Stage.Id == stage && _flow.Stage.Progress >= 0.45f, stage, 300f);
+                float before = _flow.Stage.Progress;
+                progress.Reload();
+                yield return LoadWorkshop();
+                yield return GameBoot.WaitFor(() => Object.FindAnyObjectByType<WorkshopFlow>()?.Stage != null, "the stage after loading");
+                TakeControl();
+                Assert.That(_flow.Stage.Id, Is.EqualTo(stage));
+                Assert.That(_flow.Stage.Progress, Is.GreaterThan(0.2f), stage + ": finished pieces were lost, was " + before);
+            }
+
+            yield return Until(() => _flow.Stage is FinishStage, "Assembling", 300f);
+            ToyState state = _flow.Session.State;
+            Assert.That(state.Parts.Count(part => part.Seam.IsSewn), Is.EqualTo(_flow.Session.Blueprint.Parts.Count));
+            Assert.That(state.Parts.Count(part => part.Attached), Is.EqualTo(_flow.Session.Blueprint.Parts.Count - 1));
+        }
+
+        /// <summary>Каждую выкройку можно сшить до конца.</summary>
+        [UnityTest, Timeout(100000)]
+        public IEnumerator Robot_SewsBlueprint([Values("ghost", "mushroom", "fish", "bunny", "cat", "bear", "owl", "moth", "dragon")] string blueprint)
+        {
+            yield return Open(blueprint);
+            yield return Until(() => _flow.Stage is FinishStage, blueprint, 1500f);
+            ToyState state = _flow.Session.State;
+            string joints = string.Join(" ", state.Parts.Where(part => part.Attached).Select(part => part.Joint.Offsets.Length));
+            Debug.Log($"[WorkshopTests] {blueprint}: quality {state.Quality:0.00}, stitches {state.Parts.Sum(part => part.Seam.Offsets.Length)}, joints {joints}.");
+            Assert.That(state.Parts.Where(part => part.Attached).All(part => part.Joint.Offsets.Length >= 6), Is.True, "Every joint must be sewn around.");
+        }
+
         [UnityTest, Timeout(60000)]
         public IEnumerator Unpick_StartsSeamAgain()
         {
@@ -132,6 +181,40 @@ namespace Core.Tests
             Assert.That(session.State.GetPart("Horn_R").Seam.IsSewn, Is.False);
             yield return Until(() => _flow.Stage == null, "Both horns again", 80f);
             Assert.That(session.State.GetPart("Horn_L").Seam.IsSewn, Is.True);
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator Tools_GiveThreadAndStitchToEachPart()
+        {
+            yield return Open();
+            WorkshopCatalog catalog = Container.Resolve<WorkshopCatalog>();
+
+            // Без инструментов выбирают только нить, одну на всю игрушку.
+            CraftSession plain = Session(catalog, null);
+            _flow.Begin(plain, new SewStage(new() { "Horn_R", "Horn_L" }));
+            Assert.That(_flow.Stage.Tabs.Count, Is.EqualTo(0));
+            _flow.Stage.Choose(catalog.GetThread("black"));
+            Assert.That(plain.State.Thread, Is.EqualTo("black"));
+
+            CraftSession session = Session(catalog, _ => true);
+            _flow.Begin(session, new SewStage(new() { "Horn_R", "Horn_L" }));
+            Assert.That(_flow.Stage.Tabs.Count, Is.EqualTo(2));
+            _flow.Stage.SelectTab(1);
+            _flow.Stage.Choose(catalog.GetThread("red"));
+            string[] horns = session.Blueprint.Parts.Select(part => part.Id).Where(id => id.StartsWith("Horn")).ToArray();
+            yield return Until(() => session.State.GetPart(horns[0]).Seam.IsSewn, "First horn", 60f);
+            yield return Until(() => _flow.Stage.Choices.Count > 0, "Second horn on the table", 10f);
+
+            PartState first = session.State.GetPart(horns[0]), second = session.State.GetPart(horns[1]);
+            Assert.That(second.Cross, Is.True, "The next part goes on with the same stitch.");
+            Assert.That(second.Thread, Is.EqualTo("red"));
+            _flow.Stage.SelectTab(0);
+            _flow.Stage.Choose(catalog.GetThread("gold"));
+            yield return Until(() => _flow.Stage == null, "Second horn", 60f);
+            Assert.That(first.Thread, Is.EqualTo("red"));
+            Assert.That(first.Cross, Is.True);
+            Assert.That(second.Thread, Is.EqualTo("gold"));
+            Assert.That(second.Cross, Is.False);
         }
 
         [UnityTest, Timeout(60000)]
@@ -187,11 +270,17 @@ namespace Core.Tests
             }
         }
 
-        private CraftSession OneSeam(string part)
+        private static CraftSession Session(WorkshopCatalog catalog, Func<SupplyDefinition, bool> isAvailable)
         {
-            var session = new CraftSession(_flow.Session?.Blueprint ?? Container.Resolve<WorkshopCatalog>().Blueprints[0], Container.Resolve<WorkshopCatalog>());
+            var session = new CraftSession(catalog.GetBlueprint("monster"), catalog, isAvailable);
             foreach (string pattern in session.Blueprint.GetPatterns())
                 session.State.GetPattern(pattern).Leather = session.Leathers[0].Id;
+            return session;
+        }
+
+        private CraftSession OneSeam(string part)
+        {
+            CraftSession session = Session(Container.Resolve<WorkshopCatalog>(), null);
             _flow.Begin(session, new SewStage(new() { part }));
             return session;
         }

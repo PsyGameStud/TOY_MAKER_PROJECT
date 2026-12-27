@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cef21c0b7d148443b42bb77ec4832af, type: 3}
+  m_Name: Decor_Garland
+  m_EditorClassIdentifier: Toys::Toys.Model.DecorDefinition
+  _id: garland
+  _nameKey: decor.garland
+  _swatch: {r: 1, g: 0.9607843, b: 0.8784314, a: 1}
+  _price: 90
+  _starter: 0
+  _prefab: {fileID: 5998674641030869600, guid: 5a3be10f126eeee49b4b66e5788e6b83, type: 3}
+  _icon: {fileID: 21300000, guid: 9f427481dcb211943b1737f41994a51b, type: 3}
+  _position: {x: -0.5, y: 4.75, z: 5.72}
+  _rotation: {x: 0, y: 180, z: 0}

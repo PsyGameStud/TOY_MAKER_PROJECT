@@ -31,7 +31,13 @@ namespace Game.Workshop.Stages
             Bench.LookAtTable();
             Bench.Hold(BenchTool.Punch);
             SetHint("hint.punch");
-            NextPiece();
+            while (_index < _patterns.Count && Session.State.GetPattern(_patterns[_index]).Holes.Length > 0)
+                _index++;
+
+            if (_index < _patterns.Count)
+                NextPiece();
+            else
+                Complete();
         }
 
         protected override void Exit()
@@ -132,6 +138,7 @@ namespace Game.Workshop.Stages
                 .OnComplete(() => Object.Destroy(piece.gameObject));
             _piece = null;
             _index++;
+            SaveProgress();
             Bench.Play(SfxId.Craft_CutDone, 0.6f);
 
             if (_index < _patterns.Count)

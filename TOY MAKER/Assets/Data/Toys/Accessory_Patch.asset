@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: patch
   _nameKey: acc.patch
   _swatch: {r: 1, g: 0.9607843, b: 0.8784314, a: 1}
-  _price: 0
-  _starter: 1
+  _price: 25
+  _starter: 0
   _prefab: {fileID: 8993546851959426598, guid: 82dfd0762bd1744429eca163fe954b28, type: 3}
   _icon: {fileID: 21300000, guid: d96b529a91be69649a42018ec9e90ee6, type: 3}

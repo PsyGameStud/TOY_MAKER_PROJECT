@@ -10,13 +10,14 @@ namespace Toys.Model
     /// Ассет собирает меню «Core Engine → Toys → Import Blueprint» из модели Blender.
     /// </summary>
     [CreateAssetMenu(menuName = "Toys / Blueprint", fileName = "Toy_")]
-    public class ToyBlueprint : ScriptableObject
+    public class ToyBlueprint : ScriptableObject, IGoods
     {
         [Tooltip("Хранится в сохранениях — не менять.")]
         [SerializeField] private string _id;
         [SerializeField] private string _nameKey;
         [SerializeField, Min(0)] private int _price;
         [SerializeField] private bool _starter = true;
+        [SerializeField] private Sprite _icon;
         [Tooltip("Шаг отверстий вдоль края.")]
         [SerializeField] private float _holeSpacing = 0.16f;
         [Tooltip("Отступ отверстий от края.")]
@@ -27,10 +28,13 @@ namespace Toys.Model
 
         [NonSerialized] private Dictionary<string, PartGeometry> _geometry;
 
+        public GoodsKind Kind => GoodsKind.Blueprint;
         public string Id => _id;
         public string NameKey => _nameKey;
         public int Price => _price;
         public bool Starter => _starter;
+        public Sprite Icon => _icon;
+        public Color Swatch => Color.white;
         public float GroundOffset => _groundOffset;
         public IReadOnlyList<ToyPart> Parts => _parts;
 

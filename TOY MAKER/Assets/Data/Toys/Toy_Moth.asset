@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a9877c8b7bde742aacce68caebb74f, type: 3}
+  m_Name: Toy_Moth
+  m_EditorClassIdentifier: Toys::Toys.Model.ToyBlueprint
+  _id: moth
+  _nameKey: toy.moth
+  _price: 80
+  _starter: 0
+  _icon: {fileID: 21300000, guid: 206db2d1f1bae8140ba4b9a527f604cd, type: 3}
+  _holeSpacing: 0.16
+  _holeInset: 0.07
+  _groundOffset: 1
+  _parts:
+  - Id: Antenna_L
+    Pattern: Antenna
+    Front: {fileID: -3331801906990540549, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: -8668212636912236733, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: 0.24, y: 0.98, z: 0}
+    Rotation: {x: 0, y: 0, z: 340}
+    Parent: Body
+    JointPosition: {x: 0.22, y: 0.9, z: 0}
+    JointAxis: {x: 0.34202018, y: 0.9396926, z: 0}
+  - Id: Antenna_R
+    Pattern: Antenna
+    Front: {fileID: -3580998401289572316, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: 489414069114984442, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: -0.24, y: 0.98, z: 0}
+    Rotation: {x: -0, y: 0, z: 20.000002}
+    Parent: Body
+    JointPosition: {x: -0.22, y: 0.9, z: 0}
+    JointAxis: {x: -0.34202018, y: 0.9396926, z: 0}
+  - Id: Body
+    Pattern: Body
+    Front: {fileID: -3123136344896124072, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: -4978644749618562641, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: -0, y: 0, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: 
+    JointPosition: {x: 0, y: 0, z: 0}
+    JointAxis: {x: 0, y: 1, z: 0}
+  - Id: Underwing_L
+    Pattern: Underwing
+    Front: {fileID: -557866986935778804, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: -4025933277488561781, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: 0.42, y: -0.26, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: Body
+    JointPosition: {x: 0.36, y: -0.24, z: 0}
+    JointAxis: {x: 0.9945219, y: -0.10452855, z: 0}
+  - Id: Underwing_R
+    Pattern: Underwing
+    Front: {fileID: 7674891350251784792, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: -6200313643040287627, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: -0.42, y: -0.26, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: Body
+    JointPosition: {x: -0.36, y: -0.24, z: 0}
+    JointAxis: {x: -0.9945219, y: -0.10452855, z: 0}
+  - Id: Wing_L
+    Pattern: Wing
+    Front: {fileID: -1718380666969647846, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: -2541097305510072506, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: 0.44, y: 0.3, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: Body
+    JointPosition: {x: 0.38, y: 0.3, z: 0}
+    JointAxis: {x: 0.99939096, y: 0.034899235, z: 0}
+  - Id: Wing_R
+    Pattern: Wing
+    Front: {fileID: 2187944226373214335, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Back: {fileID: 2302877253610036934, guid: ef60c30038032d6479e20cc90f42a3b0, type: 3}
+    Position: {x: -0.44, y: 0.3, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: Body
+    JointPosition: {x: -0.38, y: 0.3, z: 0}
+    JointAxis: {x: -0.99939096, y: 0.034899235, z: 0}

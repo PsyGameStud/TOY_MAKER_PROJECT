@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07bb8cc406175fd40b32f13139a44ab5, type: 3}
+  m_Name: Client_Tilda
+  m_EditorClassIdentifier: Game::Game.Clients.ClientDefinition
+  _id: tilda
+  _neutral: {fileID: 21300000, guid: 6f5201702388769478b4d47448b289de, type: 3}
+  _happy: {fileID: 21300000, guid: 8cb117be280b2dd4aa5739adae3d1a99, type: 3}
+  _sad: {fileID: 21300000, guid: 13f9bafb27ed88845a8befa0761a64d9, type: 3}
+  _finale: 0
+  _visits:
+  - Blueprint: {fileID: 11400000, guid: 393f54c6061fe1849a8cf664702ed77e, type: 2}
+    Pay: 60
+    Conditions:
+    - Type: 0
+      Supply: {fileID: 11400000, guid: c319d6a076ed1214ea68ee9fc1bef26d, type: 2}
+      Pattern: Ear
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 87cb691a94a0a8542b017c83305a41ec, type: 2}
+      Pattern: 
+      Count: 1
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 5cc1c83c4d2410b4ebe1790fb9bce5ea, type: 2}
+      Pattern: 
+      Count: 2
+    - Type: 2
+      Supply: {fileID: 11400000, guid: f004562abd895a649a29a3212befe10b, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 0
+  - Blueprint: {fileID: 11400000, guid: 438aedb56e172e541a0c29b565106b56, type: 2}
+    Pay: 85
+    Conditions:
+    - Type: 0
+      Supply: {fileID: 11400000, guid: 9617cfcd7f04b014fbefd5d47d3bf492, type: 2}
+      Pattern: Body
+      Count: 1
+    - Type: 0
+      Supply: {fileID: 11400000, guid: c319d6a076ed1214ea68ee9fc1bef26d, type: 2}
+      Pattern: Tail
+      Count: 1
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: bc571be9a3364dc4f9d2c2a4f053a03e, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 8e6ba95309744a143b30eed0808c9931, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 1
+  - Blueprint: {fileID: 11400000, guid: 9502248262f063a42a044844c766407b, type: 2}
+    Pay: 90
+    Conditions:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 5cc1c83c4d2410b4ebe1790fb9bce5ea, type: 2}
+      Pattern: 
+      Count: 3
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 3386afaef68cb29439150e6002a67704, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 87cb691a94a0a8542b017c83305a41ec, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 0

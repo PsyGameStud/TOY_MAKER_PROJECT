@@ -149,6 +149,7 @@ namespace Game.Workshop.Stages
 
             state.EdgeDye = _dye.Id;
             _toy.RefreshMaterials(part);
+            NotifyChanged();
             if (_brushSound <= 0f)
             {
                 Bench.Play(SfxId.Craft_Dye);
@@ -167,6 +168,7 @@ namespace Game.Workshop.Stages
                     _moved = existing;
                     Choose(Bench.Catalog.GetAccessory(existing.Id));
                     _toy.RemoveAccessory(existing);
+                    NotifyChanged();
                     Bench.Play(SfxId.Craft_Unpick, 0.7f);
                     return;
                 }
@@ -198,6 +200,7 @@ namespace Game.Workshop.Stages
 
             _toy.AddAccessory(_accessory.Id, part, surface.point, rotation);
             Bench.Play(SfxId.Craft_Accessory);
+            SaveProgress();
             NotifyChanged();
         }
 
@@ -214,6 +217,7 @@ namespace Game.Workshop.Stages
                 _stamping = -1f;
                 _toy.PlaceStamp(_stampPart, _stampPosition, _stampRotation);
                 Bench.Play(SfxId.Craft_Stamp);
+                SaveProgress();
                 NotifyChanged();
                 return;
             }

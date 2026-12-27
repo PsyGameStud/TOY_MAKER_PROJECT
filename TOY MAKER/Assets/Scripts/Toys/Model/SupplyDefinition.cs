@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Toys.Model
 {
     /// <summary>Расходный материал мастерской: кожа, нить, краска, деталь.</summary>
-    public abstract class SupplyDefinition : ScriptableObject
+    public abstract class SupplyDefinition : ScriptableObject, IGoods
     {
         [Tooltip("Хранится в сохранениях — у существующих материалов не менять.")]
         [SerializeField] private string _id;
@@ -14,10 +14,12 @@ namespace Toys.Model
         [Tooltip("Есть у игрока с самого начала.")]
         [SerializeField] private bool _starter = true;
 
+        public abstract GoodsKind Kind { get; }
         public string Id => _id;
         public string NameKey => _nameKey;
         public Color Swatch => _swatch;
         public int Price => _price;
         public bool Starter => _starter;
+        public virtual Sprite Icon => null;
     }
 }

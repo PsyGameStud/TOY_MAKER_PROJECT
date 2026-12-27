@@ -17,6 +17,8 @@ namespace Core.Services.Configurations.Audio
         UI_Window_Open = 102,
         UI_Window_Close = 103,
         UI_Error = 104,
+        UI_Coins = 105,
+        UI_Door = 106,
 
         // Мастерская — 200
         Craft_Grab = 200,
@@ -33,5 +35,8 @@ namespace Core.Services.Configurations.Audio
         Craft_Accessory = 211,
         Craft_Stamp = 212,
         Craft_Finished = 213,
+
+        // Фон — 300
+        Ambient_Fire = 300,
     }
 }

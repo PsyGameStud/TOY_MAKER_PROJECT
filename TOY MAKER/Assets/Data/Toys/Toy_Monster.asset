@@ -16,6 +16,7 @@ MonoBehaviour:
   _nameKey: toy.monster
   _price: 0
   _starter: 1
+  _icon: {fileID: 21300000, guid: 8f16d4e1f61121249b2048c9b4db5f29, type: 3}
   _holeSpacing: 0.16
   _holeInset: 0.07
   _groundOffset: 1.5127572

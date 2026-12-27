@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07bb8cc406175fd40b32f13139a44ab5, type: 3}
+  m_Name: Client_Pim
+  m_EditorClassIdentifier: Game::Game.Clients.ClientDefinition
+  _id: pim
+  _neutral: {fileID: 21300000, guid: f83bcc6e74a80a845bb3a85467d45cbe, type: 3}
+  _happy: {fileID: 21300000, guid: c378f2b8928c4364f80c9becdbc7ddce, type: 3}
+  _sad: {fileID: 21300000, guid: 399de1a1ff71e0a4c98ed3de1202d1b3, type: 3}
+  _finale: 0
+  _visits:
+  - Blueprint: {fileID: 11400000, guid: 8367f3f25c32de54786158fa2886d610, type: 2}
+    Pay: 60
+    Conditions:
+    - Type: 0
+      Supply: {fileID: 11400000, guid: 9617cfcd7f04b014fbefd5d47d3bf492, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: d4800a520ea8e8449b14d30011679d54, type: 2}
+      Pattern: 
+      Count: 1
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 2a72dcc5e687c3c44979a7ba0ae662cb, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: c1f84cd9b2b8a0640ba3cb1bd1a72ddb, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 0
+  - Blueprint: {fileID: 11400000, guid: 901429c9b9328bf4690e25edbfc1e856, type: 2}
+    Pay: 85
+    Conditions:
+    - Type: 0
+      Supply: {fileID: 11400000, guid: 1153a0b84b33f7b4586e7e3bb9c70c9c, type: 2}
+      Pattern: Cap
+      Count: 1
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: f5002cc0cfdbbc242905d0ede0fa8e11, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: bc571be9a3364dc4f9d2c2a4f053a03e, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 1
+  - Blueprint: {fileID: 11400000, guid: 6fa29265b60e89b47a1adba9e07b6eed, type: 2}
+    Pay: 140
+    Conditions:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 5cc1c83c4d2410b4ebe1790fb9bce5ea, type: 2}
+      Pattern: 
+      Count: 2
+    - Type: 1
+      Supply: {fileID: 11400000, guid: 8d74072391464b84982cc7daab608df5, type: 2}
+      Pattern: 
+      Count: 1
+    Wishes:
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 3386afaef68cb29439150e6002a67704, type: 2}
+      Pattern: 
+      Count: 1
+    - Type: 2
+      Supply: {fileID: 11400000, guid: 8e6ba95309744a143b30eed0808c9931, type: 2}
+      Pattern: 
+      Count: 1
+    AsksChoice: 0

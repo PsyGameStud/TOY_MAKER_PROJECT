@@ -4,9 +4,8 @@ using Core.DI.Dependency;
 using Core.Services.Audio;
 using Core.Services.Configurations.Audio;
 using Core.Services.Localization;
-using Core.Services.SceneLoader;
 using Core.UI.Windows.Base;
-using Cysharp.Threading.Tasks;
+using Game.Clients;
 using Game.Workshop;
 using Game.Workshop.Stages;
 using TMPro;
@@ -16,8 +15,20 @@ using UnityEngine.UI;
 
 namespace Game.UI.Windows.Workshop
 {
-    /// <summary>Интерфейс стола: этапы, подсказка, выбор материалов, «Распороть» и «Готово».</summary>
-    public class WorkshopWindow : Window<WorkshopFlow>
+    public readonly struct WorkshopArgs
+    {
+        public readonly WorkshopFlow Flow;
+        public readonly Action OpenMenu;
+
+        public WorkshopArgs(WorkshopFlow flow, Action openMenu)
+        {
+            Flow = flow;
+            OpenMenu = openMenu;
+        }
+    }
+
+    /// <summary>Интерфейс стола: этапы, заказ, подсказка, выбор материалов, «Распороть» и «Готово».</summary>
+    public class WorkshopWindow : Window<WorkshopArgs>
     {
         [Header("Stages")]
         [SerializeField] private Transform _stagesRoot;
@@ -34,6 +45,10 @@ namespace Game.UI.Windows.Workshop
         [SerializeField] private Transform _tabsRoot;
         [SerializeField] private TabButton _tabPrefab;
 
+        [Header("Order")]
+        [SerializeField] private GameObject _orderPanel;
+        [SerializeField] private TMP_Text _order;
+
         [Header("Buttons")]
         [SerializeField] private Button _unpickButton;
         [SerializeField] private Button _finishButton;
@@ -41,7 +56,6 @@ namespace Game.UI.Windows.Workshop
 
         [Inject] private LocalizationService _localization;
         [Inject] private AudioService _audio;
-        [Inject] private SceneLoadService _sceneLoader;
 
         private readonly List<TabButton> _stages = new();
         private readonly List<TabButton> _tabs = new();
@@ -57,7 +71,7 @@ namespace Game.UI.Windows.Workshop
                 _audio.PlaySfx(SfxId.UI_Click);
                 _stage?.Finish();
             });
-            _menuButton.onClick.AddListener(() => _sceneLoader.LoadScene(SceneName.MainMenu).Forget());
+            _menuButton.onClick.AddListener(() => Args.OpenMenu?.Invoke());
             _localization.Changed += Refresh;
         }
 
@@ -69,10 +83,10 @@ namespace Game.UI.Windows.Workshop
             base.OnDestroy();
         }
 
-        protected override void Bind(WorkshopFlow flow)
+        protected override void Bind(WorkshopArgs args)
         {
             Unbind();
-            _flow = flow;
+            _flow = args.Flow;
             _flow.StageChanged += OnStageChanged;
             OnStageChanged();
         }
@@ -110,6 +124,10 @@ namespace Game.UI.Windows.Workshop
 
             _hint.text = string.IsNullOrEmpty(_stage.Hint) ? string.Empty : _localization.Get(_stage.Hint);
             _unpickButton.gameObject.SetActive(_stage.CanUnpick);
+            CraftSession session = _flow.Session;
+            _orderPanel.SetActive(session.Order is { Conditions: { Count: > 0 } });
+            if (_orderPanel.activeSelf)
+                _order.text = OrderText.List(session.Order, _localization, session.State, session.Blueprint);
             _finishButton.gameObject.SetActive(_stage.CanFinish);
 
             Fill(_stages, _flow.Stages.Count, _stagePrefab, _stagesRoot, null);

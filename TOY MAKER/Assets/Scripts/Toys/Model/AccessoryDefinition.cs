@@ -10,6 +10,7 @@ namespace Toys.Model
         [SerializeField] private Sprite _icon;
 
         public GameObject Prefab => _prefab;
-        public Sprite Icon => _icon;
+        public override GoodsKind Kind => GoodsKind.Accessory;
+        public override Sprite Icon => _icon;
     }
 }

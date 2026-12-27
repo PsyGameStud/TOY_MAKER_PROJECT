@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Core.DI.Dependency;
 using Core.Services.Configurations.Audio;
 using Game.Workshop.Stages;
-using Toys.Model;
 using UnityEngine;
 
 namespace Game.Workshop
@@ -11,6 +9,9 @@ namespace Game.Workshop
     /// <summary>Ведёт игрушку по этапам: раскрой → отверстия → шов → сборка → отделка.</summary>
     public class WorkshopFlow : MonoBehaviour
     {
+        /// <summary>Этапов в полной работе над игрушкой.</summary>
+        public const int STAGE_COUNT = 5;
+
         [SerializeField] private Workbench _bench;
 
         private readonly List<CraftStage> _stages = new();
@@ -31,20 +32,25 @@ namespace Game.Workshop
         /// <summary>Сменился этап.</summary>
         public event Action StageChanged;
 
+        /// <summary>Закончена очередная деталь — можно сохранить.</summary>
+        public event Action Checkpoint;
+
         /// <summary>Игрушка готова.</summary>
         public event Action<CraftSession> Finished;
 
-        [Inject] private WorkshopCatalog _catalog;
+        /// <summary>Шить с начала или с того этапа, на котором остановились.</summary>
+        public void Begin(CraftSession session, int stage = 0) =>
+            Begin(session, stage, new CutStage(), new PunchStage(), new SewStage(), new AssembleStage(), new FinishStage());
 
-        public void Begin(ToyBlueprint blueprint, Func<SupplyDefinition, bool> isAvailable = null) =>
-            Begin(new CraftSession(blueprint, _catalog, isAvailable), new CutStage(), new PunchStage(), new SewStage(), new AssembleStage(), new FinishStage());
+        /// <summary>Только указанные этапы.</summary>
+        public void Begin(CraftSession session, params CraftStage[] stages) => Begin(session, 0, stages);
 
-        public void Begin(CraftSession session, params CraftStage[] stages)
+        private void Begin(CraftSession session, int first, params CraftStage[] stages)
         {
             Cancel();
             Session = session;
             _stages.AddRange(stages);
-            StartStage(0);
+            StartStage(first);
         }
 
         /// <summary>Убрать работу со стола.</summary>
@@ -58,9 +64,12 @@ namespace Game.Workshop
         private void StartStage(int index)
         {
             Stage = _stages[index];
+            Stage.Checkpoint += OnCheckpoint;
             Stage.Begin(_bench, Session);
             StageChanged?.Invoke();
         }
+
+        private void OnCheckpoint() => Checkpoint?.Invoke();
 
         private void Update()
         {

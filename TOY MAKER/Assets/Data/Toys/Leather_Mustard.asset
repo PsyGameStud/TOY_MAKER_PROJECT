@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36011664feac62544ad76b5ccfffcc0c, type: 3}
+  m_Name: Leather_Mustard
+  m_EditorClassIdentifier: Toys::Toys.Model.LeatherDefinition
+  _id: mustard
+  _nameKey: leather.mustard
+  _swatch: {r: 0.78431374, g: 0.5882353, b: 0.18039216, a: 1}
+  _price: 60
+  _starter: 0
+  _face: {fileID: 2100000, guid: ec9203c538691594cabf34385db85d04, type: 2}
+  _inside: {fileID: 2100000, guid: 76c9b4837904d6a4fb9380947d446c93, type: 2}

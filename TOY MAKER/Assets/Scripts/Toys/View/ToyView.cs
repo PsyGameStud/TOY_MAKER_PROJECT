@@ -75,6 +75,7 @@ namespace Toys.View
             PartView view = PartView.Create(part.Id, parent, blueprint.GetGeometry(part));
             view.SetMaterials(GetMaterials(part, state, palette));
             PartState partState = state.GetPart(part.Id);
+            view.Cross = partState.Cross;
             if (partState.Seam.IsSewn)
                 view.ShowSewn(partState.Seam);
             return view;
@@ -83,14 +84,15 @@ namespace Toys.View
         public static PartMaterials GetMaterials(ToyPart part, ToyState state, IToyPalette palette)
         {
             LeatherDefinition leather = palette.GetLeather(state.GetPattern(part.Pattern).Leather);
-            DyeDefinition dye = palette.GetDye(state.GetPart(part.Id).EdgeDye);
+            PartState partState = state.GetPart(part.Id);
+            DyeDefinition dye = palette.GetDye(partState.EdgeDye);
             return new PartMaterials
             {
                 Leather = leather.Face,
                 Inside = leather.Inside,
                 Edge = dye != null ? dye.Material : palette.RawEdgeMaterial,
                 Hole = palette.HoleMaterial,
-                Thread = palette.GetThread(state.Thread).Material,
+                Thread = palette.GetThread(string.IsNullOrEmpty(partState.Thread) ? state.Thread : partState.Thread).Material,
             };
         }
 

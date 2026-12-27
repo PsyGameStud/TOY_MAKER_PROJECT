@@ -37,6 +37,9 @@ namespace Game.Workshop.Stages
         private SfxLoop _cutLoop;
         private float _cutSound;
 
+        // Длинная стопка выкроек лежит теснее, чтобы не свешиваться с коврика.
+        private float TrayStep => Mathf.Min(0.95f, 3.9f / Mathf.Max(1, _total - 1));
+
         public override string Id => "cut";
         public override float Progress => _total == 0 ? 0f : (_total - _waiting.Count - (_cutting != null || _held != null ? 1f : 0f) + (_tracer?.Progress / _tracer?.Count ?? 0f)) / _total;
         public override IReadOnlyList<SupplyDefinition> Choices => _cutting == null ? Session.Leathers : base.Choices;
@@ -55,6 +58,13 @@ namespace Game.Workshop.Stages
             }
 
             _total = _waiting.Count;
+            // Продолжаем начатую игрушку: вырезанное уже лежит в стопке.
+            foreach (FlatPattern cut in _waiting.FindAll(pattern => !string.IsNullOrEmpty(Session.State.GetPattern(pattern.Id).Leather)))
+            {
+                _waiting.Remove(cut);
+                cut.Dispose();
+            }
+
             ArrangeTray();
             Choose(Session.Leathers[0]);
 
@@ -66,6 +76,8 @@ namespace Game.Workshop.Stages
             _outline.SetActive(false);
 
             SetHint("hint.cut.place");
+            if (_waiting.Count == 0)
+                Complete();
         }
 
         protected override void Exit()
@@ -168,7 +180,7 @@ namespace Game.Workshop.Stages
         {
             for (int i = 0; i < _waiting.Count; i++)
             {
-                _waiting[i].Position = new Vector2(-3.55f, 1.75f - i * 0.95f);
+                _waiting[i].Position = new Vector2(-3.55f, 1.75f - i * TrayStep);
                 Show(_waiting[i], 0.03f, TRAY_SCALE);
             }
         }
@@ -253,6 +265,7 @@ namespace Game.Workshop.Stages
             LiftPiece(pattern);
             pattern.Dispose();
             ArrangeTray();
+            SaveProgress();
 
             if (_waiting.Count == 0)
             {
@@ -273,7 +286,7 @@ namespace Game.Workshop.Stages
             piece.transform.localRotation = Quaternion.Euler(0f, pattern.Angle, 0f) * Quaternion.LookRotation(Vector3.up, Vector3.forward);
             _pieces.Add(piece.gameObject);
 
-            float x = 4.75f, z = 1.75f - (_pieces.Count - 1) * 0.95f;
+            float x = 4.75f, z = 1.75f - (_total - _waiting.Count - 1) * TrayStep;
             Workbench.Move(piece.transform, Bench.TablePoint(new Vector2(x, z), 0.1f),
                 Bench.Table.rotation * Quaternion.LookRotation(Vector3.up, Vector3.forward), TRAY_SCALE, 0.6f);
         }

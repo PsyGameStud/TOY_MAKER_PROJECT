@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: bow
   _nameKey: acc.bow
   _swatch: {r: 1, g: 0.9607843, b: 0.8784314, a: 1}
-  _price: 0
-  _starter: 1
+  _price: 20
+  _starter: 0
   _prefab: {fileID: 8912679217370331362, guid: 2ee29509953344d4a9bae657c24bbc20, type: 3}
   _icon: {fileID: 21300000, guid: cc1f9ab195b08704899b87b9f31e22df, type: 3}

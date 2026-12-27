@@ -73,6 +73,10 @@ namespace Toys.Model
     {
         public string Id;
         public string EdgeDye;
+        /// <summary>Своя нить части; пусто — общая нить игрушки.</summary>
+        public string Thread;
+        /// <summary>Шов крестом.</summary>
+        public bool Cross;
         public bool Attached;
         public SeamRecord Seam = new();
         public SeamRecord Joint = new();

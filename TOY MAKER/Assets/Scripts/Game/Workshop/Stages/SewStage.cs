@@ -67,8 +67,28 @@ namespace Game.Workshop.Stages
             }
         }
 
-        public override IReadOnlyList<SupplyDefinition> Choices => _index == 0 && _phase <= Phase.Stitching && _tracer is not { Progress: > 0f } ? Session.Threads : base.Choices;
-        public override SupplyDefinition Choice => Bench.Catalog.GetThread(Session.State.Thread);
+        private static readonly string[] StitchTabs = { "sew.whip", "sew.cross" };
+
+        private bool IsStarting => _phase <= Phase.Stitching && _tracer is not { Progress: > 0f };
+        private bool HasOwnThreads => Session.HasTool(ToolDefinition.NEEDLE_SET);
+        private PartState State => Session.State.GetPart(_parts[Mathf.Min(_index, _parts.Count - 1)].Id);
+        private ThreadDefinition Thread => Bench.Catalog.GetThread(string.IsNullOrEmpty(State.Thread) ? Session.State.Thread : State.Thread);
+
+        public override IReadOnlyList<SupplyDefinition> Choices => IsStarting && (_index == 0 || HasOwnThreads) ? Session.Threads : base.Choices;
+        public override SupplyDefinition Choice => Thread;
+
+        /// <summary>Вид шва: через край или, если есть инструмент, крестом.</summary>
+        public override IReadOnlyList<string> Tabs => IsStarting && Session.HasTool(ToolDefinition.CROSS_AWL) ? StitchTabs : base.Tabs;
+        public override int Tab => State.Cross ? 1 : 0;
+
+        public override void SelectTab(int index)
+        {
+            if (Tabs.Count == 0)
+                return;
+            State.Cross = index == 1;
+            _piece.Cross = State.Cross;
+            NotifyChanged();
+        }
 
         public override bool CanUnpick => _tracer is { Progress: > 0f } || _index > 0;
 
@@ -88,7 +108,13 @@ namespace Game.Workshop.Stages
             _pivot = new GameObject("Sewing Pivot").transform;
             _pivot.SetParent(Bench.Hand, false);
             Bench.LookAtHand();
-            StartPart();
+            while (_index < _parts.Count && State.Seam.IsSewn)
+                _index++;
+
+            if (_index < _parts.Count)
+                StartPart();
+            else
+                Complete();
         }
 
         protected override void Exit()
@@ -104,7 +130,9 @@ namespace Game.Workshop.Stages
         {
             if (supply is not ThreadDefinition || Choices.Count == 0)
                 return;
-            Session.State.Thread = supply.Id;
+            if (_index == 0)
+                Session.State.Thread = supply.Id;
+            State.Thread = HasOwnThreads ? supply.Id : null;
             _piece.SetMaterials(ToyView.GetMaterials(_parts[_index], Session.State, Bench.Catalog));
             NotifyChanged();
         }
@@ -126,6 +154,14 @@ namespace Game.Workshop.Stages
         {
             if (_piece != null)
                 Object.Destroy(_piece.gameObject);
+
+            // Новая часть продолжает ту же нить и тот же шов, пока игрок не выберет другие.
+            if (_index > 0 && string.IsNullOrEmpty(State.Thread))
+            {
+                PartState previous = Session.State.GetPart(_parts[_index - 1].Id);
+                State.Thread = previous.Thread;
+                State.Cross = previous.Cross;
+            }
 
             ToyPart part = _parts[_index];
             _piece = ToyView.CreatePart(_pivot, Session.Blueprint, part, Session.State, Bench.Catalog);
@@ -155,6 +191,9 @@ namespace Game.Workshop.Stages
 
         public override void Tick(in PointerState pointer, float deltaTime)
         {
+            if (IsDone)
+                return;
+
             if (pointer.Orbit)
                 _orbit -= pointer.Delta.x * 0.4f;
             else if (_phase == Phase.Stitching)
@@ -256,7 +295,7 @@ namespace Game.Workshop.Stages
             }
 
             int last = Mathf.Min(Mathf.FloorToInt(_tracer.Progress), _tracer.Count - 1);
-            Bench.ShowThread(Hole(last), end, Bench.Catalog.GetThread(Session.State.Thread).Material, slack);
+            Bench.ShowThread(Hole(last), end, Thread.Material, slack);
         }
 
         #endregion
@@ -330,6 +369,7 @@ namespace Game.Workshop.Stages
         private void NextPart()
         {
             _index++;
+            SaveProgress();
             if (_index < _parts.Count)
             {
                 StartPart();

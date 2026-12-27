@@ -11,5 +11,6 @@ namespace Toys.Model
 
         public Material Face => _face;
         public Material Inside => _inside;
+        public override GoodsKind Kind => GoodsKind.Leather;
     }
 }

@@ -95,7 +95,7 @@ def export(name):
 reset()
 add("Table", "Wood", box((17, 9.5, .5), (0, .6, -.29)), .06)
 add("Mat", "Mat", box((11.6, 6.0, .04), (.5, 0, -.02)), .015)
-add("Wall", "Wall", box((26, .3, 14), (0, 7.2, 3)), 0, False)
+add("Wall", "Wall", box((44, .3, 24), (0, 7.2, 4)), 0, False)
 add("ShelfTop", "Wood", box((12, 1.3, .16), (-.5, 6.4, 5.0)), .03); add("ShelfLow", "Wood", box((12, 1.3, .16), (-.5, 6.4, 2.7)), .03)
 import random; random.seed(4)
 def spool(i, x, y, z, m, s=1):
@@ -130,6 +130,7 @@ add("Scissors1", "Steel", slab([(-.05, 0), (.06, 0), (.10, 1.1), (.0, 1.25)], .0
 for s, n in ((1, "a"), (-1, "b")): add("Handle" + n, "HandleRed", tube([(s*.2 + .2*math.cos(t), -.32 + .3*math.sin(t), 0) for t in [k*math.tau/18 for k in range(19)]], .055))
 sc = group("Scissors", [bpy.data.objects[n] for n in ("Scissors1", "Scissors2", "Handlea", "Handleb")], (-6.6, .4, .05)); sc.rotation_euler = (0, 0, math.radians(28))
 add("Ruler", "Steel", box((.42, 4.2, .03), (7.2, -.4, .02)), .01)
+add("ShelfToys", "Wood", box((12, 1.3, .16), (-.5, 6.4, 7.3)), .03)  # готовые игрушки
 box_uv(.25); export("Workshop")
 
 # ---------------------------------------------------------------- инструменты: рабочая точка в 0, тело вдоль -Y Blender => +Z Unity
@@ -175,5 +176,45 @@ for i in range(12):
     a = i * math.tau / 12; r = .20 / max(abs(math.cos(a)), abs(math.sin(a))); c, s = math.cos(a), math.sin(a)
     patch.append(add(f"PatchStitch{i}", "ThreadA", tube([(c*(r-.06), -.028, s*(r-.06)), (c*r, -.045, s*r), (c*(r+.045), -.0, s*(r+.045))], .013, 6)))
 group("Patch", patch)
+def heart(k): return [(k*.0205*16*math.sin(t)**3, k*.0205*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))) for t in [i*math.tau/36 for i in range(36)]]
+def lift(o, y): o.data.transform(Matrix.Translation((0, y, 0))); return o
+group("Heart", [lift(add("HeartBody", "BowRed", slab(heart(.75), .09), .035, segments=3), -.045), add("HeartStitch", "ThreadA", tube([(x, -.092, z) for x, z in heart(.52) + heart(.52)[:1]], .011, 6))])
+star = [((.24 if i % 2 == 0 else .11) * math.sin(i*math.pi/5), (.24 if i % 2 == 0 else .11) * math.cos(i*math.pi/5)) for i in range(10)]
+group("Star", [lift(add("StarBody", "Brass", slab(star, .07), .02), -.035)])
+group("Nose", [add("NoseBody", "ButtonDark", lambda bm: (disc([(0, 0)] + dome(.17, .15))(bm), bmesh.ops.scale(bm, verts=bm.verts, vec=(1.15, 1, .8))))])
+petals = []
+for i in range(6):
+    a = i*math.tau/6
+    def petal(bm, a=a): disc([(0, 0)] + dome(.10, .045))(bm); bmesh.ops.translate(bm, verts=bm.verts, vec=(.13*math.cos(a), -.01, .13*math.sin(a)))
+    petals.append(add(f"Petal{i}", "Petal", petal))
+group("Flower", petals + [add("FlowerCore", "EyeIris", disc([(0, 0)] + dome(.085, .10)))])
+def ring(x, z, r, w): return tube([(x + r*math.cos(t), -.16, z + r*math.sin(t)) for t in [k*math.tau/20 for k in range(21)]], w)
+group("Key", [add("KeyStem", "Brass", disc([(0, 0), (.055, 0), (.055, .03), (.035, .04), (.035, .20), (0, .20)])), add("KeyRingR", "Brass", ring(.12, 0, .09, .032)), add("KeyRingL", "Brass", ring(-.12, 0, .09, .032))])
 box_uv(1); export("Accessories")
+
+# ---------------------------------------------------------------- украшения мастерской: у каждого своё начало координат
+reset(); wall = Matrix.Rotation(math.pi/2, 4, "X")
+wire = [(x, -.05, -.55*abs(math.sin((x + 5)*math.pi/2.5))) for x in [-5 + i*.125 for i in range(81)]]
+bulbs = []
+for i in range(6, 80, 7):
+    x, y, z = wire[i]; bulbs.append(add(f"Cap{i}", "Metal", lathe([(0, 0), (.05, 0), (.05, -.09), (0, -.09)], 10, (x, y, z)))); bulbs.append(add(f"Light{i}", "Bulb", lathe([(0, -.32), (.07, -.27), (.09, -.18), (.045, -.08), (0, -.08)], 12, (x, y, z))))
+group("Garland", [add("Wire", "Dark", tube(wire, .02, 6))] + bulbs)
+hand = lambda n, l, w, a: add(n, "Dark", lambda bm: (slab([(-w, -.08), (w, -.08), (w*.4, l), (-w*.4, l)], .03)(bm), bmesh.ops.rotate(bm, verts=bm.verts, matrix=Matrix.Rotation(a, 3, "Y")), bmesh.ops.translate(bm, verts=bm.verts, vec=(0, -.17, 0))))
+group("Clock", [add("ClockRim", "WoodPlain", lathe([(0, 0), (.86, 0), (.86, .2), (.74, .22), (.72, .06), (0, .06)], 40, rot=wall)), add("ClockFace", "Paper", lathe([(0, .10), (.73, .10), (.73, .14), (0, .14)], 40, rot=wall), smooth=False), hand("HandHour", .38, .045, 1.9), hand("HandMinute", .58, .03, -.7)]
+      + [add(f"Tick{i}", "Dark", box((.04, .02, .12), (0, 0, 0))) for i in range(12)])
+for i in range(12): o = bpy.data.objects[f"Tick{i}"]; o.data.transform(Matrix.Translation((0, -.15, 0)) @ Matrix.Rotation(i*math.tau/12, 4, "Y") @ Matrix.Translation((0, 0, .62)))
+sun = [(.34*math.cos(t), .34*math.sin(t)) for t in [k*math.tau/30 for k in range(30)]]
+hill = lambda h, p, y: slab([(-.82, -.62), (.82, -.62)] + [(.82 - i*.082, h + .16*math.sin(i*.33 + p)) for i in range(21)], .03)
+group("Painting", [add("FrameBack", "GlassA", box((1.7, .06, 1.3), (0, -.05, 0))), lift(add("PaintSun", "EyeIris", slab(sun, .03)), -.09), lift(add("Hill1", "Leaf", hill(-.10, 0, 0)), -.11), lift(add("Hill2", "GlassA", hill(-.34, 2, 0)), -.13)]
+      + [add(f"Frame{i}", "Brass", box(s, p), .03) for i, (s, p) in enumerate([((1.96, .16, .16), (0, -.08, .70)), ((1.96, .16, .16), (0, -.08, -.70)), ((.16, .16, 1.5), (.90, -.08, 0)), ((.16, .16, 1.5), (-.90, -.08, 0))])])
+def ribbed(r, h, z0):
+    def build(bm):
+        lathe([(r*.8, z0), (r, z0 + h*.35), (r*.92, z0 + h*.75), (r*.5, z0 + h*.97), (0, z0 + h)], 32)(bm)
+        for v in bm.verts:
+            k = 1 + .09*math.cos(8*math.atan2(v.co.y, v.co.x)); v.co.x *= k; v.co.y *= k
+    return build
+group("Cactus", [add("CactusPot", "Clay", lathe([(0, 0), (.36, 0), (.46, .55), (.52, .55), (.52, .68), (.42, .68), (.40, .58), (0, .56)], 26)), add("CactusBody", "Leaf", ribbed(.36, 1.15, .5)), add("CactusArm", "Leaf", tube([(.25, 0, 1.0), (.55, 0, 1.0), (.66, 0, 1.12), (.66, 0, 1.5)], lambda t: .13 if t < 1 else .07, 12)), add("CactusFlower", "Petal", lathe([(0, 1.62), (.10, 1.66), (.17, 1.8), (0, 1.72)], 10))])
+posts = [add(f"Post{i}", "Metal", box((.05, .05, 1.0), (x, y, .62)), .01) for i, (x, y) in enumerate([(.32, .32), (-.32, .32), (.32, -.32), (-.32, -.32)])]
+group("Lantern", posts + [add("LanternBase", "Metal", box((.82, .82, .12), (0, 0, .06)), .03), add("LanternRoof", "Metal", lathe([(.62, 1.1), (.60, 1.16), (.16, 1.5), (.10, 1.56), (0, 1.56)], 4, rot=Matrix.Rotation(math.pi/4, 4, "Z")), smooth=False), add("Candle", "EyeWhite", lathe([(0, .12), (.15, .12), (.15, .58), (0, .56)], 16)), add("Flame", "Bulb", lathe([(0, .60), (.055, .68), (.03, .80), (0, .92)], 10)), add("LanternRing", "Metal", tube([(.14*math.cos(t), 0, 1.68 + .14*math.sin(t)) for t in [k*math.tau/18 for k in range(19)]], .025))])
+box_uv(.5); export("Decor")
 print("workshop ok")

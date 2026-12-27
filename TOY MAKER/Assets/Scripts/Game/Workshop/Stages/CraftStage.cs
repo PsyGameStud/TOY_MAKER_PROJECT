@@ -26,6 +26,9 @@ namespace Game.Workshop.Stages
         /// <summary>Поменялось то, что показывает интерфейс: подсказка, выбор, кнопки.</summary>
         public event Action Changed;
 
+        /// <summary>Закончена деталь: результат уже лежит в <see cref="CraftSession.State"/>.</summary>
+        public event Action Checkpoint;
+
         // ------------------------------ Выбор материала ------------------------------
         private static readonly IReadOnlyList<SupplyDefinition> NoChoices = Array.Empty<SupplyDefinition>();
 
@@ -78,6 +81,8 @@ namespace Game.Workshop.Stages
         }
 
         protected void NotifyChanged() => Changed?.Invoke();
+
+        protected void SaveProgress() => Checkpoint?.Invoke();
 
         protected void Complete()
         {

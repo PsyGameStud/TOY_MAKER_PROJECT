@@ -28,6 +28,11 @@ namespace Game.Workshop
         [SerializeField] private Transform _tableView;
         [SerializeField] private Transform _handView;
         [SerializeField] private Transform _figureView;
+        [Tooltip("Готовая игрушка, пока о ней говорят: снизу место под реплику.")]
+        [SerializeField] private Transform _showView;
+        [Tooltip("Между заказами: стол и полки целиком.")]
+        [SerializeField] private Transform _roomView;
+        [SerializeField] private Transform _shelfView;
 
         [Header("Anchors")]
         [Tooltip("Центр коврика — начало координат стола.")]
@@ -104,6 +109,9 @@ namespace Game.Workshop
         public void LookAtTable(bool immediate = false) => Look(_tableView, immediate);
         public void LookAtHand(bool immediate = false) => Look(_handView, immediate);
         public void LookAtFigure(bool immediate = false) => Look(_figureView, immediate);
+        public void LookAtFinished(bool immediate = false) => Look(_showView, immediate);
+        public void LookAtRoom(bool immediate = false) => Look(_roomView, immediate);
+        public void LookAtShelf(bool immediate = false) => Look(_shelfView, immediate);
 
         private void Look(Transform view, bool immediate)
         {

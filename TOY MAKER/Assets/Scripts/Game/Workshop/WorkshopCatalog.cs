@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using Core.DI;
+using Game.Clients;
 using Toys.Model;
 using Toys.View;
 using UnityEngine;
 
 namespace Game.Workshop
 {
-    /// <summary>Всё, из чего в мастерской шьют: выкройки, кожа, нити, краски, детали.</summary>
+    /// <summary>Всё, что есть в игре: выкройки, материалы, инструменты, украшения и клиенты.</summary>
     [CreateAssetMenu(menuName = "Create Config / Workshop Catalog", fileName = "WorkshopCatalog")]
     public class WorkshopCatalog : Config, IToyPalette
     {
@@ -15,6 +16,11 @@ namespace Game.Workshop
         [SerializeField] private List<ThreadDefinition> _threads = new();
         [SerializeField] private List<DyeDefinition> _dyes = new();
         [SerializeField] private List<AccessoryDefinition> _accessories = new();
+
+        [SerializeField] private List<ToolDefinition> _tools = new();
+        [SerializeField] private List<DecorDefinition> _decor = new();
+        [Tooltip("В порядке, в котором приходят в первый раз.")]
+        [SerializeField] private List<ClientDefinition> _clients = new();
 
         [Header("Common")]
         [SerializeField] private Material _holeMaterial;
@@ -27,9 +33,26 @@ namespace Game.Workshop
         public IReadOnlyList<DyeDefinition> Dyes => _dyes;
         public IReadOnlyList<AccessoryDefinition> Accessories => _accessories;
 
+        public IReadOnlyList<ToolDefinition> Tools => _tools;
+        public IReadOnlyList<DecorDefinition> Decor => _decor;
+        public IReadOnlyList<ClientDefinition> Clients => _clients;
+
         public Material HoleMaterial => _holeMaterial;
         public Material RawEdgeMaterial => _rawEdgeMaterial;
         public GameObject StampPrefab => _stampPrefab;
+
+        /// <summary>Товары раздела магазина.</summary>
+        public IReadOnlyList<IGoods> GetGoods(GoodsKind kind) => kind switch
+        {
+            GoodsKind.Blueprint => _blueprints,
+            GoodsKind.Leather => _leathers,
+            GoodsKind.Thread => _threads,
+            GoodsKind.Dye => _dyes,
+            GoodsKind.Accessory => _accessories,
+            GoodsKind.Tool => _tools,
+            GoodsKind.Decor => _decor,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(kind), kind, null),
+        };
 
         public ToyBlueprint GetBlueprint(string id) => _blueprints.Find(blueprint => blueprint.Id == id);
 

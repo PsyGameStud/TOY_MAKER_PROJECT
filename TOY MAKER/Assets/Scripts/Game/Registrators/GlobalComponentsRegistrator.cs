@@ -4,8 +4,11 @@ using Core.Services.Coroutines;
 using Core.Services.EventBus;
 using Core.Services.Input;
 using Core.Services.Localization;
+using Core.Services.Saves;
 using Core.Services.SceneLoader;
+using Core.Services.Settings;
 using Core.Services.Windows;
+using Game.Progress;
 using Game.UI.Windows.Loading;
 using UnityEngine;
 
@@ -31,6 +34,9 @@ namespace Game.Registrators
             RegisterNonMonoService<ILoadingScreen>(new WindowLoadingScreen<LoadingWindow>());
             RegisterNonMonoService<EventBusService>(new EventBusService());
             RegisterNonMonoService<LocalizationService>(new LocalizationService());
+            RegisterNonMonoService<SettingsService>(new SettingsService());
+            RegisterNonMonoService<SaveService>(new SaveService());
+            RegisterNonMonoService<GameProgress>(new GameProgress());
         }
     }
 }

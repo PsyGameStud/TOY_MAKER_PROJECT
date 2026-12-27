@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a9877c8b7bde742aacce68caebb74f, type: 3}
+  m_Name: Toy_Bunny
+  m_EditorClassIdentifier: Toys::Toys.Model.ToyBlueprint
+  _id: bunny
+  _nameKey: toy.bunny
+  _price: 60
+  _starter: 0
+  _icon: {fileID: 21300000, guid: 9b1e79e9604730e438bf7a3925cafa45, type: 3}
+  _holeSpacing: 0.16
+  _holeInset: 0.07
+  _groundOffset: 1.5127572
+  _parts:
+  - Id: Arm_L
+    Pattern: Arm
+    Front: {fileID: -5160342442607727420, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: 7994846870698863991, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: 0.8, y: 0.12, z: 0}
+    Rotation: {x: -0, y: 0, z: 38.000004}
+    Parent: Body
+    JointPosition: {x: 0.66, y: 0.24, z: 0}
+    JointAxis: {x: 0.61566144, y: -0.7880107, z: 0}
+  - Id: Arm_R
+    Pattern: Arm
+    Front: {fileID: 6316685597487186592, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: 3707607870168487457, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: -0.8, y: 0.12, z: 0}
+    Rotation: {x: 0, y: 0, z: 322}
+    Parent: Body
+    JointPosition: {x: -0.66, y: 0.24, z: 0}
+    JointAxis: {x: -0.61566144, y: -0.7880107, z: 0}
+  - Id: Body
+    Pattern: Body
+    Front: {fileID: -3123136344896124072, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: -4978644749618562641, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: -0, y: 0, z: 0}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: 
+    JointPosition: {x: 0, y: 0, z: 0}
+    JointAxis: {x: 0, y: 1, z: 0}
+  - Id: Ear_L
+    Pattern: Ear
+    Front: {fileID: 8417224416975974553, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: 920719493787297424, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: 0.36, y: 1.88, z: 0}
+    Rotation: {x: 0, y: 0, z: 348}
+    Parent: Head
+    JointPosition: {x: 0.34, y: 1.8, z: 0}
+    JointAxis: {x: 0.20791171, y: 0.9781476, z: 0}
+  - Id: Ear_R
+    Pattern: Ear
+    Front: {fileID: 7836390527056420932, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: 5700102512524376501, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: -0.36, y: 1.88, z: 0}
+    Rotation: {x: -0, y: 0, z: 12.000001}
+    Parent: Head
+    JointPosition: {x: -0.34, y: 1.8, z: 0}
+    JointAxis: {x: -0.20791171, y: 0.9781476, z: 0}
+  - Id: Head
+    Pattern: Head
+    Front: {fileID: 8782109368435143406, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: -8871235600572131444, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: -0, y: 1.28, z: 0.02}
+    Rotation: {x: -0, y: -0, z: -0}
+    Parent: Body
+    JointPosition: {x: -0, y: 0.64, z: 0}
+    JointAxis: {x: 0, y: 1, z: 0}
+  - Id: Leg_L
+    Pattern: Leg
+    Front: {fileID: -262124025919252779, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: -9077573723971835639, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: 0.42, y: -0.7, z: 0.02}
+    Rotation: {x: -0, y: 0, z: 5.9999995}
+    Parent: Body
+    JointPosition: {x: 0.38, y: -0.62, z: 0}
+    JointAxis: {x: 0.104528494, y: -0.99452186, z: 0}
+  - Id: Leg_R
+    Pattern: Leg
+    Front: {fileID: -8620100782815233746, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Back: {fileID: 6735145510497954485, guid: 08f89f03b7886894b8cf8b4550b649cc, type: 3}
+    Position: {x: -0.42, y: -0.7, z: 0.02}
+    Rotation: {x: 0, y: 0, z: 354}
+    Parent: Body
+    JointPosition: {x: -0.38, y: -0.62, z: 0}
+    JointAxis: {x: -0.104528494, y: -0.99452186, z: 0}

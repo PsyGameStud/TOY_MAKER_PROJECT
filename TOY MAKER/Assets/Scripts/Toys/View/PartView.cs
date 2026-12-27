@@ -37,6 +37,7 @@ namespace Toys.View
         private float _stitches;
         private float[] _offsets = System.Array.Empty<float>();
         private bool _dirty = true;
+        private bool _cross;
 
         public PartGeometry Geometry { get; private set; }
 
@@ -68,6 +69,17 @@ namespace Toys.View
         {
             get => _stitches;
             set => Set(ref _stitches, value);
+        }
+
+        /// <summary>Стежки крестом: каждый второй ход нити идёт в соседнее отверстие.</summary>
+        public bool Cross
+        {
+            get => _cross;
+            set
+            {
+                _dirty |= _cross != value;
+                _cross = value;
+            }
         }
 
         public static PartView Create(string name, Transform parent, PartGeometry geometry)
@@ -186,12 +198,27 @@ namespace Toys.View
         // Стежок «через край»: из отверстия на лице, вокруг торца, в отверстие на спинке.
         private void AddStitch(int index, float progress)
         {
-            Vector3 a = HolePosition(index, true, out Vector3 normalA) + normalA * (THREAD_RADIUS * 0.4f);
-            Vector3 b = HolePosition(index, false, out Vector3 normalB) + normalB * (THREAD_RADIUS * 0.4f);
-            Vector3 outward = Geometry.Outward[index];
+            if (!_cross)
+            {
+                AddThread(index, index, progress);
+                return;
+            }
+
+            AddThread(index, index + 1, Mathf.Clamp01(progress * 2f));
+            if (progress > 0.5f)
+                AddThread(index + 1, index, progress * 2f - 1f);
+        }
+
+        private void AddThread(int from, int to, float progress)
+        {
+            Vector3 a = HolePosition(from, true, out Vector3 normalA) + normalA * (THREAD_RADIUS * 0.4f);
+            Vector3 b = HolePosition(to, false, out Vector3 normalB) + normalB * (THREAD_RADIUS * 0.4f);
+            from %= Geometry.HoleCount;
+            to %= Geometry.HoleCount;
+            Vector3 outward = (Geometry.Outward[from] + Geometry.Outward[to]) * 0.5f;
 
             // Нить огибает торец; свободная — лежит петлёй, затянутая — прижата.
-            Vector3 edge = (Geometry.FrontEdges[index].Sample(_front.Positions) + Geometry.BackEdges[index].Sample(_back.Positions)) * 0.5f;
+            Vector3 edge = (Geometry.FrontEdges[from].Sample(_front.Positions) + Geometry.BackEdges[to].Sample(_back.Positions)) * 0.5f;
             float slack = THREAD_RADIUS * 1.5f + 0.06f * (1f - Mathf.Clamp01(_closure * 1.9f));
             Vector3 control = (edge + outward * slack) * 2f - (a + b) * 0.5f;
             if (progress < 1f)

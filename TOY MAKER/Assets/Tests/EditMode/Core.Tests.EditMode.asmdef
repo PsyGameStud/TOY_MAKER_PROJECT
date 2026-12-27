@@ -6,6 +6,7 @@
         "Core.DI",
         "Core.UI",
         "Core.Services",
+        "Game",
         "Toys",
         "UniTask",
         "UnityEngine.TestRunner",

@@ -8,5 +8,6 @@ namespace Toys.Model
         [SerializeField] private Material _material;
 
         public Material Material => _material;
+        public override GoodsKind Kind => GoodsKind.Thread;
     }
 }

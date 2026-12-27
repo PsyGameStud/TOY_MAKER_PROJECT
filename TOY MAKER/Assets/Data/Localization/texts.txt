@@ -21,8 +21,6 @@ finish.accessories	Детали	Trinkets
 finish.stamp	Клеймо	Mark
 button.unpick	Распороть	Unpick
 button.finish	Готово	Finish
-button.again	Сшить ещё	Sew another
-button.menu	В меню	Menu
 leather.tan	Рыжая	Tan
 leather.black	Чёрная	Black
 leather.red	Красная	Red
@@ -42,3 +40,293 @@ result.title	Готово!	All done!
 result.great	Шов к шву. Прежний мастер бы одобрил.	Seam to seam. The old master would approve.
 result.good	Крепкая работа. Местами криво, зато с характером.	Solid work. A bit crooked, but full of character.
 result.rough	Грубовато. Но он, кажется, доволен.	A little rough. He seems happy about it, though.
+sew.whip	Через край	Whipstitch
+sew.cross	Крестом	Cross-stitch
+button.continue	Продолжить	Continue
+button.new	Новая игра	New game
+button.settings	Настройки	Settings
+button.exit	Выход	Quit
+button.leave	В главное меню	Main menu
+button.back	Назад	Back
+button.yes	Да	Yes
+button.no	Нет	No
+button.next	Дальше	Next
+button.pause	Меню	Menu
+menu.new_question	Начать заново? Прежняя мастерская исчезнет вместе с игрушками.	Start over? Your current workshop and its toys will be gone.
+menu.title	Мастерская в Тихом Омуте	The Stillwater Workshop
+pause.title	Перерыв	Taking a break
+settings.title	Настройки	Settings
+settings.master	Общая громкость	Master volume
+settings.sfx	Звуки работы	Work sounds
+settings.ambient	Камин	Fireplace
+settings.language	Язык	Language
+settings.language_name	Русский	English
+settings.screen	Экран	Screen
+settings.fullscreen	Полный экран	Fullscreen
+settings.windowed	В окне	Windowed
+hub.client	Ждёт у двери	Waiting at the door
+hub.next	Кто ещё?	Who else?
+hub.nobody	За дверью тихо. Можно шить для себя.	All quiet outside. Sew something for yourself.
+hub.sew	Сшить для себя	Sew for yourself
+hub.shop	Лавка	Shop
+hub.shelf	Полка	Shelf
+shelf.hint	Нажми на игрушку, чтобы рассмотреть её.	Click a toy to take a closer look.
+shelf.empty	Пока пусто. Сшей кого-нибудь для себя.	Empty for now. Sew someone for yourself.
+shelf.full	На полке нет места. Сначала сними оттуда игрушку.	The shelf is full. Take a toy down first.
+shelf.remove	Снять с полки	Take down
+shelf.remove_question	Снять игрушку с полки насовсем?	Take this toy off the shelf for good?
+shop.title	Лавка	Shop
+shop.pick	Кого шьём?	Who shall we sew?
+shop.owned	Есть	Owned
+shop.Blueprint	Выкройки	Patterns
+shop.Leather	Кожа	Leather
+shop.Thread	Нити	Thread
+shop.Dye	Краска	Dye
+shop.Accessory	Детали	Trinkets
+shop.Tool	Инструменты	Tools
+shop.Decor	Уют	Decor
+shop.note.Blueprint	Часть выкроек клиенты принесут сами вместе с заказом.	Some patterns will come from clients along with their orders.
+shop.note.Tool	Инструменты открывают новые приёмы. Выбор появится на этапе «Шов».	Tools unlock new techniques. The choice appears at the Sew stage.
+order.title	Заказ	Order
+order.pay	Плата: до {0}	Pays up to {0}
+order.missing	Нет в мастерской: {0}. Можно купить в лавке или обойтись без этого.	Not in the workshop: {0}. Buy it in the shop or do without.
+order.leather	{0}: кожа «{1}»	{0}: {1} leather
+order.leather_all	Вся кожа: «{0}»	All leather: {0}
+order.thread	Нить: «{0}»	Thread: {0}
+order.accessory	Деталь: «{0}»	Trinket: {0}
+order.accessories	Детали: «{0}» × {1}	Trinkets: {0} × {1}
+order.dye	Все края: «{0}»	All edges: {0}
+goods.Leather	кожа «{0}»	{0} leather
+goods.Thread	нить «{0}»	{0} thread
+goods.Dye	краска «{0}»	{0} dye
+goods.Accessory	{0}	{0}
+order.neat	Ровные швы	Neat seams
+talk.accept	Берусь	I'll do it
+talk.later	Чуть позже	A bit later
+talk.finale	Сесть за стол	Sit down to work
+result.pay	Заработано: {0}	Earned: {0}
+result.shelf	Игрушка отправляется на полку.	The toy goes to the shelf.
+part.Body	Тело	Body
+part.Head	Голова	Head
+part.Arm	Руки	Arms
+part.Leg	Ноги	Legs
+part.Horn	Рога	Horns
+part.Curl	Хохолок	Curl
+part.Ear	Уши	Ears
+part.Tail	Хвост	Tail
+part.Tuft	Ушки	Tufts
+part.Wing	Крылья	Wings
+part.Foot	Лапки	Feet
+part.Fin	Плавник	Fin
+part.Stem	Ножка	Stem
+part.Cap	Шляпка	Cap
+part.Underwing	Нижние крылья	Lower wings
+part.Antenna	Усики	Antennae
+toy.ghost	Призрак	Ghost
+toy.bunny	Заяц	Bunny
+toy.cat	Кот	Cat
+toy.bear	Медведь	Bear
+toy.owl	Сова	Owl
+toy.fish	Рыба с лапками	Fish with feet
+toy.mushroom	Гриб	Mushroom
+toy.moth	Мотылёк	Moth
+toy.dragon	Дракон	Dragon
+leather.cream	Кремовая	Cream
+leather.green	Мшистая	Moss
+leather.blue	Синяя	Blue
+leather.mustard	Горчичная	Mustard
+leather.violet	Лиловая	Violet
+thread.red	Красная	Red
+thread.blue	Синяя	Blue
+thread.gold	Золотая	Gold
+dye.gold	Золотая	Gold
+dye.green	Зелёная	Green
+acc.nose	Нос	Nose
+acc.heart	Сердце	Heart
+acc.star	Звезда	Star
+acc.flower	Цветок	Flower
+acc.key	Ключик	Wind-up key
+tool.needle_set	Набор игл: своя нить у каждой части	Needle set: a thread for each part
+tool.cross_awl	Двойное шило: шов крестом	Twin awl: cross-stitch
+decor.cactus	Кактус	Cactus
+decor.lantern	Фонарь	Lantern
+decor.clock	Часы	Clock
+decor.painting	Картина	Painting
+decor.garland	Гирлянда	String lights
+# ------------------------------ Агата, почтальонша
+client.agatha.name	Агата, почтальонша	Agatha, the postwoman
+client.agatha.good	Точно по адресу! Всё, как я просила.	Right to the address! Just what I asked for.
+client.agatha.miss	Хм. Просила-то я немного другое. Но не возвращать же отправителю.	Hm. I asked for something a little different. But I won't return him to sender.
+client.agatha.rough	Помят слегка, как посылка после дождя. Ничего, я и сама такая.	A bit rumpled, like a parcel after the rain. That's all right, so am I.
+client.agatha.1.hello	Значит, тут теперь ты. А я Агата, ношу почту в Тихом Омуте сорок лет.|Мастер Корвин пропал весной. Дверь открыта, чайник тёплый, а его самого нет.|Сошьёшь мне спутника? Маршрут длинный, а поговорить не с кем.	So it's you in here now. I'm Agatha. I've carried the mail in Stillwater for forty years.|Master Corwin vanished in spring. Door open, kettle warm, and no sign of him.|Would you sew me a companion? It's a long route, and there's nobody to talk to.
+client.agatha.1.wish	Чтобы с ним было нескучно идти.	Make him good company on the road.
+client.agatha.1.w1	Зубастый! Теперь и собаки на Верхней улице трижды подумают.	What teeth! The dogs on Upper Street will think twice now.
+client.agatha.1.w2	Заплатка, как на моей сумке. Сразу видно, бывалый путник.	A patch, just like on my bag. You can tell he's been places.
+client.agatha.1.none	Молчаливый попался. Ладно, буду говорить за двоих.	The silent type. Fine, I'll talk for both of us.
+client.agatha.2.hello	Спутник твой молодец. Вчера сам нашёл дом, которого нет на карте.|Я тут разбирала старую сумку, а в ней выкройка совы. Корвин подписал: «Для ночной доставки».	Your companion is doing well. Yesterday he found a house that isn't on the map.|I was going through my old bag and found an owl pattern. Corwin wrote on it: "For night deliveries."
+client.agatha.2.wish	Чтобы видела адреса в темноте.	She should read addresses in the dark.
+client.agatha.2.w1	Какие глазищи! Такая и мелкий почерк разберёт.	Look at those eyes! She'll read even the smallest handwriting.
+client.agatha.2.w2	Со звездой не заблудится. Умно придумано.	With a star she'll never get lost. Clever.
+client.agatha.2.none	Глаза обычные… Ну, дам ей свой фонарик.	Ordinary eyes… Well, I'll lend her my torch.
+client.agatha.2.choice	Есть ещё кое-что. На имя Корвина до сих пор приходят письма. Целая пачка, и все без обратного адреса. Вскрыть или пусть лежат?	There's one more thing. Letters still come for Corwin. A whole stack, no return address. Should I open them or leave them be?
+client.agatha.2.a	Вскрой, вдруг это важно	Open them, it may matter
+client.agatha.2.b	Пусть дождутся его	Let them wait for him
+client.agatha.2.ans.a	Сорок лет не вскрывала чужого. Что ж, начну с самого тонкого.	Forty years and I've never opened anyone's mail. Well, I'll start with the thinnest.
+client.agatha.2.ans.b	И то верно. Чужое письмо как чужой сон. Подождут.	True enough. Someone else's letter is like someone else's dream. They'll wait.
+client.agatha.3.hello.a	Я вскрыла. Во всех письмах одно и то же: рисунок мотылька и слово «скоро».|Почерк его, Корвина. Он писал сам себе. Сошьёшь этого мотылька?	I opened them. Every letter is the same: a drawing of a moth and the word "soon".|It's his hand, Corwin's. He was writing to himself. Will you sew that moth?
+client.agatha.3.hello.b	Письма я не тронула. А вчера одно лежало у меня на пороге, уже открытое.|Внутри рисунок мотылька. Будто кто-то похвалил меня за терпение. Сошьёшь его?	I left the letters alone. Yesterday one was lying on my doorstep, already open.|Inside was a drawing of a moth. As if someone was thanking me for my patience. Will you sew it?
+client.agatha.3.wish	Чтобы долетел, куда надо.	Make sure it gets where it needs to go.
+client.agatha.3.w1	Звезда! С ней дорогу найдёт кто угодно.	A star! Anyone could find the way with that.
+client.agatha.3.w2	С сердцем долетит. Такие письма всегда доходят.	With a heart, it will arrive. Letters like that always do.
+client.agatha.3.none	Крылья есть, а там разберётся.	It has wings. It'll work the rest out.
+client.agatha.3.end.a	Я привязала к нему ответ: «Мы тебя ждём». Утром мотылька на подоконнике уже не было. А марка осталась.	I tied an answer to it: "We're waiting for you." By morning the moth was gone from the sill. The stamp was still there.
+client.agatha.3.end.b	Я поставила его на пачку писем, сторожить. И знаешь, письма перестали приходить. Наверное, больше незачем.	I set it on the stack of letters to stand guard. And you know, the letters stopped coming. I suppose there's no more need.
+# ------------------------------ Бруно, смотритель маяка
+client.bruno.name	Бруно, смотритель маяка	Bruno, the lighthouse keeper
+client.bruno.good	Добрая работа. Крепкая. Такая и шторм переживёт.	Good work. Sturdy. It'll outlast a storm.
+client.bruno.miss	Не совсем то. Ну да море тоже не всегда приносит, что просишь.	Not quite it. Then again, the sea doesn't always bring what you ask for.
+client.bruno.rough	Узлы бы я вязал потуже. Но держится, и ладно.	I'd have tied tighter knots. But it holds, so all right.
+client.bruno.1.hello	Бруно. С маяка. Озера у нас три версты, кораблей ни одного, а маяк есть.|Зачем он, никто не помнит. Я вот тоже. Но свечу.|Корвин оставил у меня выкройку рыбы с лапками. Сказал, пригодится.	Bruno. From the lighthouse. Our lake's two miles long, no ships on it, but there's a lighthouse.|Nobody remembers what for. Neither do I. But I keep it lit.|Corwin left me a pattern for a fish with feet. Said it'd come in handy.
+client.bruno.1.wish	Чтобы не тосковала без воды.	She shouldn't pine for the water.
+client.bruno.1.w1	Цветок? Как кувшинка. Будет ей озеро и на полке.	A flower? Like a water lily. She'll have her lake up on the shelf.
+client.bruno.1.w2	С заплаткой, как моя лодка. Значит, своя.	Patched, like my boat. One of ours, then.
+client.bruno.1.none	Ничего. Поставлю на окно, пусть смотрит на озеро.	Never mind. I'll put her in the window where she can see the lake.
+client.bruno.2.hello	Рыба ходит. По ночам, по лестнице. Мокрые следы. Я не жалуюсь.|А вот туман начал стучать в дверь. Сшей мне кого-нибудь, кто ему откроет.	The fish walks. At night, on the stairs. Wet footprints. I'm not complaining.|But now the fog has started knocking. Sew me someone to answer the door.
+client.bruno.2.wish	Чтобы туман принял его за своего.	The fog should take him for one of its own.
+client.bruno.2.w1	С ключиком. Правильно. Дверь-то открывать.	With a key. Good thinking. He's got a door to open.
+client.bruno.2.w2	Глаз большой, как мой фонарь. Туман такое уважает.	A big eye, like my lamp. The fog respects that.
+client.bruno.2.none	Серьёзный. Туману под стать.	A serious one. He'll suit the fog.
+client.bruno.2.choice	Скажи-ка. Если маяк никого не зовёт, может, погасить его на одну ночь? Посмотреть, что будет.	Tell me. If the light isn't calling anyone, maybe I should put it out for a night? See what happens.
+client.bruno.2.a	Погаси. Одну ночь можно	Put it out. One night is fine
+client.bruno.2.b	Свети. Вдруг кто-то идёт	Keep it lit. Someone may be coming
+client.bruno.2.ans.a	Страшно. Но я и сам давно хотел.	Scary. But I've wanted to for years.
+client.bruno.2.ans.b	Ага. Вот и я так думаю каждую ночь.	Aye. That's what I think every night.
+client.bruno.3.hello.a	Погасил. И увидел: из озера светят в ответ. Снизу. Всегда светили, просто я сам себе мешал.|Там, внизу, кто-то большой и вежливый. Хочу послать ему подарок.	I put it out. And I saw it: a light from the lake, answering. From below. It was always there, I just couldn't see past my own.|There's someone big and polite down there. I want to send a gift.
+client.bruno.3.hello.b	Не погасил. И на рассвете к берегу вышла лодка. Пустая, с запиской: «Спасибо за свет».|Почерк знакомый, корвиновский. Хочу поставить в лодку сторожа.	I kept it lit. At dawn a boat came ashore. Empty, with a note: "Thank you for the light."|I know that hand. It's Corwin's. I want a guard for that boat.
+client.bruno.3.wish	Чтобы грозный, но свой.	Fearsome, but a friend.
+client.bruno.3.w1	Зубы что надо! А глаза добрые. Как у меня.	Now those are teeth! And kind eyes. Like mine.
+client.bruno.3.w2	С сердцем на груди. Кто ж такого испугается? И хорошо.	A heart on his chest. Who'd be scared of that? Good.
+client.bruno.3.none	Суровый. Ну, подобреет. Я же подобрел.	Stern one. He'll soften up. I did.
+client.bruno.3.end.a	Спустил его на верёвке. Утром верёвка была смотана аккуратно, в бухту, и на ней сидела улитка. Это, думаю, сдача.	Lowered him down on a rope. By morning the rope was neatly coiled, with a snail sitting on it. That'd be the change, I reckon.
+client.bruno.3.end.b	Лодка ушла ночью. С драконом на носу. И впервые за двадцать лет я знаю, зачем свечу.	The boat left in the night with the dragon at the bow. And for the first time in twenty years I know what the light is for.
+# ------------------------------ Тильда
+client.tilda.name	Тильда, девять лет	Tilda, aged nine
+client.tilda.good	Ого! Ты всё-всё запомнил! Даже взрослые так не умеют!	Wow! You remembered everything! Even grown-ups can't do that!
+client.tilda.miss	Ой, а я говорила по-другому… Ничего, я ему объясню, что так было задумано.	Oh, I said it differently… It's okay, I'll tell him it was on purpose.
+client.tilda.rough	Он немножко кривой. Как мой брат. Беру!	He's a bit crooked. Like my brother. I'll take him!
+client.tilda.1.hello	Здравствуйте, я Тильда, у меня есть деньги, я копила!|И выкройка есть. Мастер Корвин обещал зайца, а потом пропал. Мама говорит, так бывает со взрослыми.	Hello, I'm Tilda, I have money, I saved up!|And I have a pattern. Master Corwin promised me a bunny and then he disappeared. Mum says grown-ups do that.
+client.tilda.1.wish	Чтобы не боялся темноты. Это не для меня, это для него.	He mustn't be afraid of the dark. It's not for me, it's for him.
+client.tilda.1.w1	С такими глазами он темноту первый увидит. И она испугается!	With eyes like that he'll see the dark first. And the dark will be scared!
+client.tilda.1.w2	Звёздочка! Она же светится? Я проверю сегодня под одеялом.	A little star! Does it glow? I'll check under the blanket tonight.
+client.tilda.1.none	Ну, будем бояться вместе. Так тоже можно.	Well, we'll be scared together. That works too.
+client.tilda.2.hello	Заяц почти не боится. Только шкафа.|А теперь нужен кот. У меня есть друг, он живёт за шкафом, и ему скучно. Но это секрет.	Bunny's almost not scared any more. Only of the wardrobe.|Now I need a cat. I have a friend who lives behind the wardrobe, and he's bored. But that's a secret.
+client.tilda.2.wish	Чтобы умел хранить секреты.	He has to be good at keeping secrets.
+client.tilda.2.w1	Под заплаткой можно спрятать записку! Ты гений!	I can hide a note under the patch! You're a genius!
+client.tilda.2.w2	Ключик! Чтобы закрывать секреты. Логично.	A key! For locking the secrets up. Makes sense.
+client.tilda.2.none	По нему видно, что разболтает. Но другу всё равно понравится.	He looks like he'd blab. But my friend will like him anyway.
+client.tilda.2.choice	А скажи честно. Рассказать маме про друга за шкафом? Он хороший. Только у него слишком много рук.	Tell me honestly. Should I tell Mum about my friend behind the wardrobe? He's nice. He just has too many arms.
+client.tilda.2.a	Расскажи. Мама поймёт	Tell her. She'll understand
+client.tilda.2.b	Сначала спроси друга	Ask your friend first
+client.tilda.2.ans.a	Ладно… Только ты потом скажи ей, что бывает и столько рук.	Okay… But then you have to tell her that some people have that many arms.
+client.tilda.2.ans.b	Точно! Это же и его секрет тоже. Спрошу.	Right! It's his secret too. I'll ask.
+client.tilda.3.hello.a	Я рассказала! Мама побледнела, а потом поставила за шкаф блюдце с печеньем.|Друг его съел и помыл блюдце! Теперь нужен подарок, похожий на него.	I told her! Mum went all pale, and then she put a saucer of biscuits behind the wardrobe.|He ate them and washed the saucer! Now I need a present that looks like him.
+client.tilda.3.hello.b	Я спросила. Он сказал, что скоро уезжает, у него работа под другими кроватями.|Мне нужен портрет. Ну, игрушка, похожая на него. На память.	I asked him. He said he's leaving soon, he has work under other beds.|I need a portrait. Well, a toy that looks like him. To remember him.
+client.tilda.3.wish	Чтобы его было удобно обнимать.	He has to be good to hug.
+client.tilda.3.w1	У него сердце снаружи! Чтобы сразу было видно.	His heart's on the outside! So you can see it right away.
+client.tilda.3.w2	С бантом! Значит, точно подарок.	With a bow! So it's definitely a present.
+client.tilda.3.none	Сейчас проверю… Обнимается! Немного колется, но обнимается.	Let me check… He hugs! A bit scratchy, but he hugs.
+client.tilda.3.end.a	Мама сказала: «Очень похож». Она его видела! Они теперь по вечерам пьют чай, а я сплю без ночника.	Mum said: "Looks just like him." She's seen him! They have tea in the evenings now, and I sleep without a night light.
+client.tilda.3.end.b	Он взял игрушку себе, а мне оставил варежку. На шесть пальцев. Я её никому не покажу. Только тебе.	He took the toy with him and left me a mitten. With six fingers. I won't show anyone. Only you.
+# ------------------------------ Доктор Венцель
+client.wenzel.name	Доктор Венцель	Doctor Wenzel
+client.wenzel.good	Превосходно. Пациент скорее жив и, я бы сказал, цветёт.	Superb. The patient is alive and, I dare say, thriving.
+client.wenzel.miss	Диагноз верный, рецепт перепутан. Бывает и со мной.	The diagnosis is right, the prescription is not. It happens to me too.
+client.wenzel.rough	Швы любительские. Впрочем, больной не жалуется.	Amateur stitches. Then again, the patient isn't complaining.
+client.wenzel.1.hello	Доктор Венцель. Маску не сниму, она мне к лицу.|Лечу птиц, иногда часы, однажды вылечил колодец. В приёмной нужен экспонат, вот корвиновская выкройка гриба.	Doctor Wenzel. The mask stays on, it suits me.|I treat birds, now and then clocks, and once I cured a well. My waiting room needs an exhibit. Here is Corwin's mushroom pattern.
+client.wenzel.1.wish	Чтобы пациенты при нём не дрожали.	Patients should stop trembling at the sight of it.
+client.wenzel.1.w1	Цветочек. Прекрасно. Страх лечится именно этим.	A little flower. Excellent. The very cure for fear.
+client.wenzel.1.w2	Бант! Он снимает тревогу у девяти галок из десяти.	A bow! It eases anxiety in nine jackdaws out of ten.
+client.wenzel.1.none	Строгий гриб. Дрожать будут, но молча.	A strict mushroom. They'll tremble, but quietly.
+client.wenzel.2.hello	Гриб имеет успех. Две вороны записались повторно, хотя здоровы.|Теперь медведь. Учебное пособие: я показываю на нём, что шрамы заживают.	The mushroom is a success. Two crows booked another visit, and they're perfectly well.|Now, a bear. A teaching aid: I'll use him to show that scars heal.
+client.wenzel.2.wish	Чтобы выглядел выздоравливающим.	He should look like he's on the mend.
+client.wenzel.2.w1	Сердце на месте и бьётся. Прогноз благоприятный.	Heart in place and beating. The prognosis is good.
+client.wenzel.2.w2	Ему уже принесли цветы. Трогательно. Идёт на поправку.	Someone has brought him flowers. Touching. He's recovering.
+client.wenzel.2.none	Вид стойкий. Запишем: «состояние стабильное».	He looks resilient. We'll write: "Condition stable."
+client.wenzel.2.choice	Между нами. Я ведь не доктор. Я аптекарь, который однажды надел маску, и все поверили. Сознаться или продолжать?	Between us, I'm not a doctor. I'm an apothecary who put on a mask one day, and everyone believed it. Do I confess or carry on?
+client.wenzel.2.a	Сознайся. Тебя и так любят	Confess. They love you anyway
+client.wenzel.2.b	Продолжай. Птицы-то здоровы	Carry on. The birds are healthy
+client.wenzel.2.ans.a	Боюсь, вы правы. А правда, как известно, горькая микстура.	I'm afraid you're right. And truth, as we know, is a bitter tonic.
+client.wenzel.2.ans.b	Блестящий аргумент. Именно его я и приводил себе пятнадцать лет.	A brilliant argument. The very one I've been giving myself for fifteen years.
+client.wenzel.3.hello.a	Я сознался. На площади, вслух. Молчание. А потом галка принесла мне диплом. Настоящий, печатный, с моим именем.|Кто его выписал, не знаю. Но подпись начинается на «К». Сошьёте благодарность?	I confessed. In the square, out loud. Silence. Then a jackdaw brought me a diploma. A real one, printed, with my name on it.|I don't know who issued it. But the signature starts with a "C". Will you sew my thanks?
+client.wenzel.3.hello.b	Я продолжил. И вчера вылечил то, чего лечить не умею: часы на ратуше пошли назад и помолодели.|Кажется, маска знает больше меня. Хочу сшить ей компаньона.	I carried on. And yesterday I cured something I have no idea how to cure: the town hall clock ran backwards and grew younger.|I think the mask knows more than I do. I'd like it to have a companion.
+client.wenzel.3.wish	Чтобы летел на свет, но не обжигался.	It should fly to the light and never get burned.
+client.wenzel.3.w1	Глаза открыты. Значит, видит, куда летит. Редкое качество.	Eyes open. So it sees where it's going. A rare quality.
+client.wenzel.3.w2	Своя звезда! Зачем ему чужой огонь.	A star of its own! What use is anyone else's fire.
+client.wenzel.3.none	Обожжётся, вылечим. Я ведь теперь умею.	If it gets burned, we'll treat it. I know how now.
+client.wenzel.3.end.a	Повесил его рядом с дипломом. Маску больше не ношу дома. Оказалось, у меня есть нос. Очень недурной.	I hung it beside the diploma. I no longer wear the mask at home. It turns out I have a nose. Quite a fine one.
+client.wenzel.3.end.b	Ночью мотылёк сел маске на клюв, и они о чём-то говорили. Я не подслушивал. Врачебная тайна.	At night the moth sat on the beak of the mask and they talked. I didn't listen. Doctor-patient confidentiality.
+# ------------------------------ Оливия, шляпница
+client.olivia.name	Оливия, шляпница	Olivia, the milliner
+client.olivia.good	Вкус. Наконец-то в этом городе у кого-то есть вкус.	Taste. At last, someone in this town has taste.
+client.olivia.miss	Я заказывала иначе. Но держится с достоинством, это я ценю.	Not what I ordered. But he carries himself with dignity, and I value that.
+client.olivia.rough	Швы пьяные. Скажем всем, что это мода.	The seams are tipsy. We'll tell everyone it's the fashion.
+client.olivia.1.hello	Оливия. Шляпы. Мы с Корвином двадцать лет спорили, что важнее: шляпа или тот, кто под ней.|Вот его кот. Выкройка, разумеется. Проиграл мне в карты.	Olivia. Hats. Corwin and I argued for twenty years about which matters more: the hat or whoever is under it.|Here is his cat. The pattern, naturally. He lost it to me at cards.
+client.olivia.1.wish	Чтобы выглядел так, будто знает себе цену.	He should look as if he knows his worth.
+client.olivia.1.w1	Бант. Безупречно. Он уже смотрит на меня свысока.	A bow. Flawless. He's already looking down on me.
+client.olivia.1.w2	Цветок в петлице. Старая школа. Одобряю.	A flower in the buttonhole. Old school. I approve.
+client.olivia.1.none	Скромник. Придётся сшить ему шляпу.	A modest one. I shall have to make him a hat.
+client.olivia.2.hello	Кот сидит в витрине. Продажи выросли, покупатели его боятся.|Теперь заяц. Корвин считал, что зайцы бывают только милые. Докажем обратное.	The cat sits in my window. Sales are up, the customers fear him.|Now a bunny. Corwin believed bunnies could only be sweet. Let us prove him wrong.
+client.olivia.2.wish	Чтобы слегка раздражал.	He should be slightly irritating.
+client.olivia.2.w1	Бубенчик! Он будет звенеть. Всегда. Восхитительно невыносимо.	A bell! He'll jingle. Constantly. Delightfully unbearable.
+client.olivia.2.w2	Заяц с зубами. Корвин бы сел от возмущения. Браво.	A bunny with teeth. Corwin would have to sit down. Bravo.
+client.olivia.2.none	Слишком приятный. Ничего, я научу.	Too pleasant. Never mind, I'll teach him.
+client.olivia.2.choice	Раз уж мы одни. Перед тем как он пропал, я написала ему письмо. Не о шляпах. И не отправила. Отдать его Агате?	Since we're alone. Before he vanished, I wrote him a letter. Not about hats. I never sent it. Should I give it to Agatha?
+client.olivia.2.a	Отправь. Агата найдёт	Send it. Agatha will find him
+client.olivia.2.b	Скажи сама, когда вернётся	Tell him yourself when he's back
+client.olivia.2.ans.a	Хорошо. Но если кто-то узнает, что у меня дрожали руки, я всё отрицаю.	Very well. But if anyone hears my hands were shaking, I'll deny it.
+client.olivia.2.ans.b	«Когда». Не «если». Вы опасный человек. Мне нравится.	"When". Not "if". You're a dangerous person. I like it.
+client.olivia.3.hello.a	Пришёл ответ. Без слов: в конверте лента, которой мы двадцать лет назад мерили поля шляпы. На ней узелок.|Сшейте мне медведя. Он всегда говорил, что я на него похожа. Наглец.	An answer came. No words: just the ribbon we used to measure a brim twenty years ago. There's a knot in it.|Sew me a bear. He always said I resembled one. The nerve.
+client.olivia.3.hello.b	Я репетировала речь перед зеркалом. Зеркало сказало: «Мягче». Его голосом.|Сшейте мне медведя. Буду тренироваться на нём.	I rehearsed my speech in the mirror. The mirror said: "Softer." In his voice.|Sew me a bear. I'll practise on him.
+client.olivia.3.wish	Чтобы он его узнал с порога.	He should recognise it from the doorway.
+client.olivia.3.w1	Ключик. Он вечно терял свой. Да, узнает.	A key. He was forever losing his. Yes, he'll know it.
+client.olivia.3.w2	Сердце. Прямолинейно. Но, пожалуй, пора.	A heart. Rather direct. But perhaps it's time.
+client.olivia.3.none	Узнает по швам. Он всегда смотрел на швы.	He'll know it by the seams. He always looked at the seams.
+client.olivia.3.end.a	Я завязала на ленте второй узелок и отправила обратно. Это длинный разговор. Но мы никуда не спешим.	I tied a second knot in the ribbon and sent it back. It will be a long conversation. But we're in no hurry.
+client.olivia.3.end.b	Медведь выслушал всё до конца. А утром на нём была шляпа. Не моей работы. Но, признаю, шляпа отличная.	The bear heard me out to the end. In the morning he was wearing a hat. Not one of mine. But I admit, an excellent hat.
+# ------------------------------ Пим, ночной сторож
+client.pim.name	Пим, ночной сторож	Pim, the night watchman
+client.pim.good	Он такой… настоящий. Можно я его подержу? Спасибо.	He's so… real. May I hold him? Thank you.
+client.pim.miss	Немного не так, как я помню. Но я многое помню неправильно.	Not quite how I remember it. But I remember a lot of things wrong.
+client.pim.rough	Нитка торчит. Я тоже иногда чувствую, что у меня торчит нитка.	There's a loose thread. Sometimes I feel I have a loose thread too.
+client.pim.1.hello	Добрый вечер. Или утро. Я Пим, сторожу город по ночам.|Днём меня почему-то никто не замечает. А вы заметили. Это приятно.|Сшейте мне призрака. Чтобы было с кем обходить улицы.	Good evening. Or morning. I'm Pim, I watch over the town at night.|In the daytime nobody notices me, for some reason. You did. That's nice.|Please sew me a ghost. Someone to walk the streets with.
+client.pim.1.wish	Чтобы его было слышно издалека.	I should be able to hear him from far away.
+client.pim.1.w1	Бубенчик. Теперь я не потеряюсь. То есть он не потеряется.	A bell. Now I won't get lost. I mean, he won't.
+client.pim.1.w2	С зубами! Он будет клацать. Уютный звук.	Teeth! He'll clack them. A cosy sound.
+client.pim.1.none	Тихий. Как я. Будем молчать вдвоём.	Quiet. Like me. We'll be silent together.
+client.pim.2.hello	Мы обошли весь город. Собаки лаяли на него, а на меня нет. Они на меня никогда не лают.|У меня просьба. В детстве у нас во дворе рос гриб. Я не помню двор, а гриб помню.	We walked the whole town. The dogs barked at him but not at me. They never bark at me.|I have a request. When I was little a mushroom grew in our yard. I can't remember the yard, but I remember the mushroom.
+client.pim.2.wish	Чтобы от него пахло домом.	He should smell like home.
+client.pim.2.w1	Цветок… Там были такие же. У калитки. Я вспомнил калитку!	A flower… They grew there too. By the gate. I remember the gate!
+client.pim.2.w2	Заплатка, как на бабушкином одеяле. Откуда вы знали?	A patch, like on Grandmother's quilt. How did you know?
+client.pim.2.none	Пахнет кожей и воском. Это тоже хороший дом.	It smells of leather and wax. That's a good home too.
+client.pim.2.choice	Можно спросить? У вас лампа горит, у вас тень. У шкафа тень. А у меня нет. Это что-то значит?	May I ask you something? Your lamp is on, and you have a shadow. The cupboard has a shadow. I don't. Does that mean something?
+client.pim.2.a	Да, Пим. Кажется, ты призрак	Yes, Pim. I think you're a ghost
+client.pim.2.b	Просто свет так падает	It's just how the light falls
+client.pim.2.ans.a	А. Вот почему чай всегда остаётся. Спасибо, что сказали прямо.	Oh. So that's why there's always tea left over. Thank you for telling me straight.
+client.pim.2.ans.b	Да? Хорошо. Вы добрый человек. Я ведь и сам догадываюсь.	Is it? Good. You're kind. I do have my own suspicions, you know.
+client.pim.3.hello.a	Я теперь знаю, кто я. Стало легче: можно ходить сквозь стены и не извиняться.|Я нашёл в стене вашей мастерской выкройку совы. Другую, исправленную. Он работал здесь по ночам, и я его видел. Он не пропал, он ушёл искать.	I know what I am now. It's easier: I can walk through walls without apologising.|In the wall of your workshop I found an owl pattern. A different one, corrected. He worked here at night and I saw him. He didn't vanish. He went looking.
+client.pim.3.hello.b	Я решил не спрашивать больше про тень. Но она пришла сама, вчера, маленькая. Как у совы.|Наверное, моя где-то ходит и ищет меня. Сшейте сову, чтобы ей было к кому прийти.	I decided not to ask about my shadow again. But one came by itself yesterday. A small one, like an owl's.|Maybe mine is out there looking for me. Sew an owl, so it has someone to come to.
+client.pim.3.wish	Чтобы запомнила меня.	She should remember me.
+client.pim.3.w1	Сердце. Туда и запоминают, да? Не в голову.	A heart. That's where you remember people, isn't it? Not in your head.
+client.pim.3.w2	Ключик. Заведу её, и она вспомнит. Каждый вечер заново.	A key. I'll wind her up and she'll remember. Every evening, all over again.
+client.pim.3.none	Она смотрит. Кажется, уже запоминает.	She's looking. I think she's already remembering.
+client.pim.3.end.a	Я оставлю её на ратуше. Если когда-нибудь растаю, она досмотрит город за меня. Но я пока не собираюсь. У меня теперь друзья.	I'll leave her on the town hall. If I ever fade away, she'll watch the town for me. But I'm not planning to. I have friends now.
+client.pim.3.end.b	Смотрите! На полу. Видите? Длинная, тонкая. Моя. Пришла вместе с совой и держит её за крыло.	Look! On the floor. Do you see? Long and thin. It's mine. It came with the owl and it's holding her wing.
+# ------------------------------ Письмо
+client.letter.name	Письмо без подписи	An unsigned letter
+client.letter.good	Хорошо.	Good.
+client.letter.miss	Хорошо.	Good.
+client.letter.rough	Хорошо.	Good.
+client.letter.1.hello	Конверт лежал на столе, хотя дверь была заперта. На сургуче знакомое клеймо.|«Агата идёт бодрее. Маяк знает, зачем он. Тильда спит. Доктор спокоен. Оливия смягчилась, а Пим не один.|Я искал, кому оставить мастерскую, и долго сомневался. Зря. Остался последний заказ: сшей того, кого сам хотел бы встретить».	The envelope was on the table, though the door had been locked. The wax bears a familiar mark.|"Agatha walks lighter. The lighthouse knows what it's for. Tilda sleeps. The doctor is calm. Olivia has softened, and Pim is not alone.|I was looking for someone to leave the workshop to, and I doubted for a long time. I needn't have. One last order: sew the one you would like to meet."
+client.letter.1.wish	Кого захочешь.	Whoever you like.
+client.letter.1.none	Хорошо.	Good.
+client.letter.1.end	На обороте письма проступила ещё одна строка: «Вот теперь это твоя мастерская. Чайник я поставил».|Чайник и правда тёплый.	One more line has appeared on the back of the letter: "Now it's your workshop. I've put the kettle on."|The kettle really is warm.
