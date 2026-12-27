@@ -22,7 +22,7 @@ namespace Core.DI
     /// </summary>
     public static class Container
     {
-        private static readonly Dictionary<int, DependencyScope> SCENE_SCOPES = new();
+        private static readonly Dictionary<SceneHandle, DependencyScope> SCENE_SCOPES = new();
 
         public static DependencyScope Global { get; private set; } = new("Global");
 
