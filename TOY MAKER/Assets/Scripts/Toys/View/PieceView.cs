@@ -26,6 +26,7 @@ namespace Toys.View
         public readonly Vector3[] SurfaceNormals;
 
         public Mesh Mesh => _mesh;
+        public PieceGeometry Geometry => _geometry;
 
         /// <param name="side">+1 — лицо (смотрит в +Z), -1 — спинка.</param>
         public PieceView(PieceGeometry geometry, float[] order, float side)
@@ -138,20 +139,26 @@ namespace Toys.View
             _mesh.SetTriangles(rim, 2);
         }
 
-        private static Vector2[] BuildUv(PieceGeometry geometry)
+        /// <summary>Середина торца на доле края 0..1, в координатах части.</summary>
+        public Vector3 EdgePoint(float along, out Vector3 outward)
+        {
+            int index = _geometry.FindEdge(along, out float t);
+            int a = _geometry.VertexCount * 2 + index * 2, b = a + 2;
+            outward = Vector3.Slerp(_normals[a], _normals[b], t).normalized;
+            return Vector3.Lerp(_vertices[a] + _vertices[a + 1], _vertices[b] + _vertices[b + 1], t) * 0.5f;
+        }
+
+        private Vector2[] BuildUv(PieceGeometry geometry)
         {
             int count = geometry.VertexCount, edge = geometry.Boundary.Length;
             var uv = new Vector2[count * 2 + (edge + 1) * 2];
             for (int i = 0; i < count; i++)
                 uv[i] = uv[count + i] = geometry.Pattern[i];
 
-            float along = 0f;
+            // Торец — строка текстуры краски (EdgePaint): нижняя у лица, верхняя у спинки.
+            float row = _side > 0f ? 0.25f : 0.75f;
             for (int i = 0; i <= edge; i++)
-            {
-                uv[count * 2 + i * 2] = new Vector2(along, 0f);
-                uv[count * 2 + i * 2 + 1] = new Vector2(along, 0.05f);
-                along += Vector2.Distance(geometry.Pattern[geometry.Boundary[i % edge]], geometry.Pattern[geometry.Boundary[(i + 1) % edge]]);
-            }
+                uv[count * 2 + i * 2] = uv[count * 2 + i * 2 + 1] = new Vector2(geometry.Along[i], row);
 
             return uv;
         }

@@ -12,6 +12,11 @@ namespace Toys.Geometry
     {
         private const float WELD = 0.0005f;
 
+        /// <summary>Точек поперёк полоски вдоль края, считая сам край.</summary>
+        public const int STRIP_ROWS = 4;
+
+        private SurfacePoint[] _strip;
+
         public Vector3[] Formed { get; private set; }
         public Vector3[] Normals { get; private set; }
         public Vector2[] Pattern { get; private set; }
@@ -19,6 +24,9 @@ namespace Toys.Geometry
 
         /// <summary>Вершины края по порядку, против часовой стрелки на плоской детали.</summary>
         public int[] Boundary { get; private set; }
+
+        /// <summary>Доля края 0..1, пройденная к каждой его вершине; последняя — снова первая.</summary>
+        public float[] Along { get; private set; }
 
         public int VertexCount => Formed.Length;
 
@@ -71,7 +79,57 @@ namespace Toys.Geometry
             if (SignedArea(piece.Pattern, piece.Boundary) < 0f)
                 Array.Reverse(piece.Boundary);
 
+            piece.Along = MeasureEdge(piece.Pattern, piece.Boundary);
             return piece;
+        }
+
+        /// <summary>На каком отрезке края лежит доля along и где внутри него.</summary>
+        public int FindEdge(float along, out float t)
+        {
+            int index = Array.BinarySearch(Along, along);
+            if (index < 0)
+                index = ~index - 1;
+            index = Mathf.Clamp(index, 0, Along.Length - 2);
+            t = Mathf.InverseLerp(Along[index], Along[index + 1], along);
+            return index;
+        }
+
+        /// <summary>Полоска вдоль края: на каждой из samples долей — STRIP_ROWS точек от края внутрь до width.</summary>
+        public SurfacePoint[] GetEdgeStrip(int samples, float width)
+        {
+            if (_strip != null)
+                return _strip;
+
+            _strip = new SurfacePoint[samples * STRIP_ROWS];
+            int count = Boundary.Length;
+            for (int i = 0; i < samples; i++)
+            {
+                int index = FindEdge(i / (float)samples, out float t);
+                int a = Boundary[index], b = Boundary[(index + 1) % count];
+                Vector2 before = Pattern[b] - Pattern[Boundary[(index + count - 1) % count]];
+                Vector2 after = Pattern[Boundary[(index + 2) % count]] - Pattern[a];
+                Vector2 tangent = Vector2.Lerp(before.normalized, after.normalized, t).normalized;
+                // Край идёт против часовой стрелки — внутрь это влево.
+                var inward = new Vector2(-tangent.y, tangent.x);
+                Vector2 edge = Vector2.Lerp(Pattern[a], Pattern[b], t);
+                _strip[i * STRIP_ROWS] = new SurfacePoint(a, b, b, new Vector3(1f - t, t, 0f));
+                for (int row = 1; row < STRIP_ROWS; row++)
+                    _strip[i * STRIP_ROWS + row] = Locate(edge + inward * (width * row / (STRIP_ROWS - 1)));
+            }
+
+            return _strip;
+        }
+
+        private static float[] MeasureEdge(Vector2[] pattern, int[] loop)
+        {
+            var along = new float[loop.Length + 1];
+            for (int i = 0; i < loop.Length; i++)
+                along[i + 1] = along[i] + Vector2.Distance(pattern[loop[i]], pattern[loop[(i + 1) % loop.Length]]);
+
+            float length = along[loop.Length];
+            for (int i = 0; i < along.Length; i++)
+                along[i] /= length;
+            return along;
         }
 
         /// <summary>Точка внутри детали, привязанная к её треугольнику: живёт и на плоском, и на объёмном виде.</summary>

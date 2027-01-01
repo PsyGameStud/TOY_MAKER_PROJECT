@@ -25,6 +25,7 @@ namespace Game.Workshop
         [Header("Common")]
         [SerializeField] private Material _holeMaterial;
         [SerializeField] private Material _rawEdgeMaterial;
+        [SerializeField] private Material _paintedEdgeMaterial;
         [SerializeField] private GameObject _stampPrefab;
 
         public IReadOnlyList<ToyBlueprint> Blueprints => _blueprints;
@@ -39,6 +40,7 @@ namespace Game.Workshop
 
         public Material HoleMaterial => _holeMaterial;
         public Material RawEdgeMaterial => _rawEdgeMaterial;
+        public Material PaintedEdgeMaterial => _paintedEdgeMaterial;
         public GameObject StampPrefab => _stampPrefab;
 
         /// <summary>Товары раздела магазина.</summary>

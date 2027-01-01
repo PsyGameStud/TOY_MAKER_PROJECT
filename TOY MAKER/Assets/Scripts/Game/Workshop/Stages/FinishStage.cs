@@ -26,7 +26,9 @@ namespace Game.Workshop.Stages
         private string _stampPart;
         private Vector3 _stampPosition;
         private Quaternion _stampRotation;
+        private EdgeBrush _brush;
         private float _brushSound;
+        private bool _strokeUnsaved;
 
         public override string Id => "finish";
         public override IReadOnlyList<string> Tabs => TabKeys;
@@ -58,6 +60,7 @@ namespace Game.Workshop.Stages
             _toy.transform.localPosition = new Vector3(0f, Session.Blueprint.GroundOffset, 0f);
             _toy.transform.localRotation = Quaternion.Euler(0f, _yaw, 0f);
             Physics.SyncTransforms();
+            _brush = new EdgeBrush(Bench, _toy);
             _dye = Session.Dyes.Count > 0 ? Session.Dyes[0] : null;
             _accessory = Session.Accessories.Count > 0 ? Session.Accessories[0] : null;
             SelectTab(ACCESSORIES);
@@ -113,11 +116,12 @@ namespace Game.Workshop.Stages
                 Physics.SyncTransforms();
             }
 
+            _brush.Warm();
             bool hit = _toy.Raycast(Bench.Camera.ScreenPointToRay(pointer.Position), out string part, out RaycastHit surface) && !pointer.OverUi;
             switch (_tab)
             {
                 case EDGES:
-                    Paint(pointer, hit, part, surface, deltaTime);
+                    Paint(pointer, hit, surface, deltaTime);
                     break;
                 case ACCESSORIES:
                     Decorate(pointer, hit, part, surface);
@@ -132,29 +136,46 @@ namespace Game.Workshop.Stages
             ? surface.point
             : Bench.OnPlane(pointer.Position, _toy.transform.position + Vector3.up - Bench.Camera.transform.forward * 1.2f, -Bench.Camera.transform.forward);
 
-        // Кисть красит торец той части, по которой ведут.
-        private void Paint(in PointerState pointer, bool hit, string part, RaycastHit surface, float deltaTime)
+        // Краска ложится следом за кистью, только на видимый край под ней.
+        private void Paint(in PointerState pointer, bool hit, RaycastHit surface, float deltaTime)
         {
             Vector3 toCamera = -Bench.Camera.transform.forward;
-            Vector3 lean = (toCamera + new Vector3(0.5f, 0.6f, 0f)).normalized;
-            Bench.PlaceTool(BenchTool.Brush, HandPoint(pointer, hit, surface) + (pointer.Pressed ? Vector3.zero : toCamera * 0.2f), Quaternion.LookRotation(lean, Vector3.up));
+            bool onEdge = _brush.FindEdge(pointer.Position, out Vector3 tip, out Vector3 outward) && !pointer.OverUi;
+            Vector3 lean = (toCamera + (onEdge ? outward * 0.5f : Vector3.zero) + new Vector3(0.5f, 0.6f, 0f)).normalized;
+            Vector3 lift = pointer.Pressed && onEdge ? Vector3.zero : toCamera * 0.2f;
+            Bench.PlaceTool(BenchTool.Brush, (onEdge ? tip : HandPoint(pointer, hit, surface)) + lift, Quaternion.LookRotation(lean, Vector3.up));
             _brushSound -= deltaTime;
 
-            if (!pointer.Pressed || !hit || _dye == null)
+            // Пока игрушку вертят, край едет под кистью сам — это не мазок.
+            if (!pointer.Pressed || pointer.OverUi || pointer.Orbit || _dye == null)
+            {
+                _brush.Lift();
+                if (_strokeUnsaved)
+                {
+                    _strokeUnsaved = false;
+                    SaveProgress();
+                    NotifyChanged();
+                }
+
+                return;
+            }
+
+            _brush.Stroke(pointer.Position, _dye);
+            if (!_brush.Painted)
                 return;
 
-            PartState state = Session.State.GetPart(part);
-            if (state.EdgeDye == _dye.Id)
-                return;
-
-            state.EdgeDye = _dye.Id;
-            _toy.RefreshMaterials(part);
-            NotifyChanged();
+            _strokeUnsaved = true;
             if (_brushSound <= 0f)
             {
-                Bench.Play(SfxId.Craft_Dye);
+                Bench.Play(SfxId.Craft_Dye, 1f, Random.Range(0.94f, 1.06f));
                 _brushSound = 0.12f;
             }
+
+            if (_brush.Completed == null)
+                return;
+
+            Bench.Play(SfxId.Craft_SeamClosed, 0.7f, 1.15f);
+            NotifyChanged();
         }
 
         private void Decorate(in PointerState pointer, bool hit, string part, RaycastHit surface)

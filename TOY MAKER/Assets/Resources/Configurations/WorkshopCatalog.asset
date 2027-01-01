@@ -75,4 +75,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8bff6b4b491ae94a915cdb7f3b6cf6b, type: 2}
   _holeMaterial: {fileID: 2100000, guid: 32e17ec833fd67e41aa34dfca1098868, type: 2}
   _rawEdgeMaterial: {fileID: 2100000, guid: 75b49016147666a4a8dbb2fc068a8d23, type: 2}
+  _paintedEdgeMaterial: {fileID: 2100000, guid: 5e1f0c9a7b6d4e3f9a2c8d7b6e5f4a31, type: 2}
   _stampPrefab: {fileID: 8040534849091250223, guid: 2714e06d15b909f4391002770257a1ef, type: 3}

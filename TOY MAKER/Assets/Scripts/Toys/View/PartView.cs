@@ -10,6 +10,8 @@ namespace Toys.View
         public Material Leather;
         public Material Inside;
         public Material Edge;
+        /// <summary>Торец окрашен целиком.</summary>
+        public bool EdgeDyed;
         public Material Hole;
         public Material Thread;
     }
@@ -38,6 +40,11 @@ namespace Toys.View
         private float[] _offsets = System.Array.Empty<float>();
         private bool _dirty = true;
         private bool _cross;
+        private Material _edge;
+        private bool _edgeDyed;
+        private EdgePaint _paint;
+        private EdgeBand _band;
+        private MeshRenderer _bandRenderer;
 
         public PartGeometry Geometry { get; private set; }
 
@@ -99,10 +106,43 @@ namespace Toys.View
 
         public void SetMaterials(PartMaterials materials)
         {
-            var leather = new[] { materials.Leather, materials.Inside, materials.Edge };
+            _edge = materials.Edge;
+            _edgeDyed = materials.EdgeDyed;
+            var leather = new[] { materials.Leather, materials.Inside, _paint != null ? _paint.Material : _edge };
             _frontRenderer.sharedMaterials = leather;
             _backRenderer.sharedMaterials = leather;
             _stitchRenderer.sharedMaterials = new[] { materials.Hole, materials.Thread };
+            if (_edgeDyed && _paint == null)
+                ShowBand(_edge);
+        }
+
+        /// <summary>Торец, который красят участками. До первого мазка он весь одного цвета.</summary>
+        public EdgePaint GetPaint(Material template)
+        {
+            if (_paint != null)
+                return _paint;
+
+            _paint = new EdgePaint(template);
+            for (int i = 0; i < EdgePaint.COUNT; i++)
+                _paint.Set(i, _edge, _edgeDyed);
+            foreach (MeshRenderer piece in new[] { _frontRenderer, _backRenderer })
+            {
+                Material[] materials = piece.sharedMaterials;
+                materials[2] = _paint.Material;
+                piece.sharedMaterials = materials;
+            }
+
+            ShowBand(_paint.Material);
+            return _paint;
+        }
+
+        /// <summary>Середина участка торца и направление наружу, в мире.</summary>
+        public Vector3 EdgePoint(int cell, out Vector3 outward)
+        {
+            PieceView piece = cell < EdgePaint.SIDE ? _front : _back;
+            Vector3 point = piece.EdgePoint((cell % EdgePaint.SIDE + 0.5f) / EdgePaint.SIDE, out outward);
+            outward = transform.TransformDirection(outward);
+            return transform.TransformPoint(point);
         }
 
         /// <summary>Показать готовый шов так, как он был сшит.</summary>
@@ -156,15 +196,35 @@ namespace Toys.View
             _dirty = false;
             _front.Update(_closure, _overtight, FLAT_GAP, THICKNESS);
             _back.Update(_closure, _overtight, FLAT_GAP, THICKNESS);
+            _band?.Update(_front, _back, _paint);
             BuildStitches();
         }
 
-        private void LateUpdate() => Refresh();
+        private void LateUpdate()
+        {
+            Refresh();
+            if (_paint != null && _paint.Tick(Time.deltaTime))
+                _band.Update(_front, _back, _paint);
+        }
+
+        private void ShowBand(Material material)
+        {
+            if (_band == null)
+            {
+                _band = new EdgeBand();
+                _bandRenderer = AddMesh("Edge Band", _band.Mesh);
+                _dirty = true;
+            }
+
+            _bandRenderer.sharedMaterial = material;
+        }
 
         private void OnDestroy()
         {
             _front?.Dispose();
             _back?.Dispose();
+            _paint?.Dispose();
+            _band?.Dispose();
             if (_stitchMesh != null)
                 Destroy(_stitchMesh);
         }

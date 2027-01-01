@@ -119,7 +119,7 @@ namespace Core.Tests
             yield return null;
         }
 
-        private static void Fill(ToyState state, ToyBlueprint blueprint, string leather)
+        internal static void Fill(ToyState state, ToyBlueprint blueprint, string leather)
         {
             foreach (string pattern in blueprint.GetPatterns())
                 state.GetPattern(pattern).Leather = leather;

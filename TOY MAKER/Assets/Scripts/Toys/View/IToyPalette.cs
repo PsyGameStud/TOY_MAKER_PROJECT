@@ -15,6 +15,8 @@ namespace Toys.View
         Material HoleMaterial { get; }
         /// <summary>Некрашеный торец кожи.</summary>
         Material RawEdgeMaterial { get; }
+        /// <summary>Торец, окрашенный участками: цвет и блеск берёт из текстур.</summary>
+        Material PaintedEdgeMaterial { get; }
         GameObject StampPrefab { get; }
     }
 }

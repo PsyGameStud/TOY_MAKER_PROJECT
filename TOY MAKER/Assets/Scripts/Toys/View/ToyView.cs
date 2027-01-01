@@ -78,6 +78,8 @@ namespace Toys.View
             view.Cross = partState.Cross;
             if (partState.Seam.IsSewn)
                 view.ShowSewn(partState.Seam);
+            if (partState.HasEdgeCells)
+                ShowEdgeCells(view, partState, palette);
             return view;
         }
 
@@ -91,6 +93,7 @@ namespace Toys.View
                 Leather = leather.Face,
                 Inside = leather.Inside,
                 Edge = dye != null ? dye.Material : palette.RawEdgeMaterial,
+                EdgeDyed = dye != null,
                 Hole = palette.HoleMaterial,
                 Thread = palette.GetThread(string.IsNullOrEmpty(partState.Thread) ? state.Thread : partState.Thread).Material,
             };
@@ -110,8 +113,55 @@ namespace Toys.View
 
         public JointView GetJoint(string part) => _joints.GetValueOrDefault(part);
 
-        public void RefreshMaterials(string part) =>
-            _parts[part].SetMaterials(GetMaterials(Blueprint.GetPart(part), State, Palette));
+        // Недокрашенный торец: у каждого участка своя краска.
+        private static void ShowEdgeCells(PartView view, PartState state, IToyPalette palette)
+        {
+            EdgePaint paint = view.GetPaint(palette.PaintedEdgeMaterial);
+            for (int i = 0; i < EdgePaint.COUNT; i++)
+            {
+                DyeDefinition dye = palette.GetDye(state.GetEdgeDye(i));
+                paint.Set(i, dye != null ? dye.Material : palette.RawEdgeMaterial, dye != null);
+            }
+
+            paint.Tick(0f);
+        }
+
+        /// <summary>Мазок по одному участку торца.</summary>
+        public void PaintEdge(string part, int cell, DyeDefinition dye)
+        {
+            State.GetPart(part).DyeEdge(cell, EdgePaint.COUNT, dye.Id);
+            _parts[part].GetPaint(Palette.PaintedEdgeMaterial).Brush(cell, dye.Material);
+        }
+
+        /// <summary>Торец окрашен целиком: мокрая волна обегает край в обе стороны от участка from.</summary>
+        public void FloodEdge(string part, int from, DyeDefinition dye, float duration)
+        {
+            State.GetPart(part).DyeWholeEdge(dye.Id);
+            EdgePaint paint = _parts[part].GetPaint(Palette.PaintedEdgeMaterial);
+            Vector3 start = _parts[part].EdgePoint(from, out _);
+            var distances = new float[EdgePaint.COUNT];
+            for (int i = 0; i < distances.Length; i++)
+                distances[i] = Vector3.Distance(_parts[part].EdgePoint(i, out _), start);
+
+            float longest = Mathf.Max(distances);
+            for (int i = 0; i < distances.Length; i++)
+                paint.Brush(i, dye.Material, distances[i] / longest * duration);
+        }
+
+        /// <summary>Заслоняет ли игрушка точку от глаза.</summary>
+        public bool IsHidden(Vector3 point, Vector3 eye)
+        {
+            Vector3 line = point - eye;
+            float distance = line.magnitude - 0.02f;
+            var ray = new Ray(eye, line);
+            foreach (Collider collider in _partByCollider.Keys)
+            {
+                if (collider.bounds.IntersectRay(ray) && collider.Raycast(ray, out _, distance))
+                    return true;
+            }
+
+            return false;
+        }
 
         /// <summary>На какую часть и куда попадает луч.</summary>
         public bool Raycast(Ray ray, out string part, out RaycastHit best)

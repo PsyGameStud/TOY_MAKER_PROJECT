@@ -13,7 +13,7 @@ hint.sew.done	Готово!	Done!
 hint.assemble.place	Приложи часть к фигуре.	Put a part onto the figure.
 hint.assemble.parent	Эту часть пока не к чему пришить.	There is nothing to sew this part to yet.
 hint.assemble.sew	Зажми кнопку и води иглой по кругу.	Hold the button and move the needle in circles.
-hint.finish.edges	Проведи кистью по частям — окрасятся торцы.	Brush over the parts to dye their edges.
+hint.finish.edges	Зажми левую кнопку и веди кистью вдоль края — краска ложится следом.	Hold the left button and brush along the edge — the dye follows.
 hint.finish.accessories	Посади глаза и украшения. Правая кнопка — повернуть фигуру.	Add eyes and trinkets. Right button turns the figure.
 hint.finish.stamp	Поставь своё клеймо, где захочется.	Leave your maker's mark wherever you like.
 finish.edges	Края	Edges

@@ -72,7 +72,10 @@ namespace Toys.Model
     public class PartState
     {
         public string Id;
+        /// <summary>Краска всего торца; пусто — торец не окрашен или окрашен не целиком.</summary>
         public string EdgeDye;
+        /// <summary>Краска по участкам торца, пока он окрашен не целиком; пусто — весь торец одинаковый.</summary>
+        public string[] EdgeCells = Array.Empty<string>();
         /// <summary>Своя нить части; пусто — общая нить игрушки.</summary>
         public string Thread;
         /// <summary>Шов крестом.</summary>
@@ -80,6 +83,30 @@ namespace Toys.Model
         public bool Attached;
         public SeamRecord Seam = new();
         public SeamRecord Joint = new();
+
+        public bool HasEdgeCells => EdgeCells != null && EdgeCells.Length > 0;
+
+        public string GetEdgeDye(int cell) => (HasEdgeCells ? EdgeCells[cell] : EdgeDye) ?? string.Empty;
+
+        /// <summary>Окрасить один участок торца из count.</summary>
+        public void DyeEdge(int cell, int count, string dye)
+        {
+            if (!HasEdgeCells)
+            {
+                EdgeCells = new string[count];
+                Array.Fill(EdgeCells, EdgeDye ?? string.Empty);
+                EdgeDye = string.Empty;
+            }
+
+            EdgeCells[cell] = dye;
+        }
+
+        /// <summary>Торец окрашен целиком.</summary>
+        public void DyeWholeEdge(string dye)
+        {
+            EdgeDye = dye;
+            EdgeCells = Array.Empty<string>();
+        }
     }
 
     [Serializable]

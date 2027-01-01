@@ -11,6 +11,7 @@ using Game.Workshop;
 using Game.Workshop.Stages;
 using NUnit.Framework;
 using Toys.Model;
+using Toys.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -110,7 +111,13 @@ namespace Core.Tests
 
             finish.SelectTab(0);
             yield return Click(HeadPoint(finish, 0f, 0f));
+            Assert.That(state.GetPart("Head").HasEdgeCells, Is.False, "The middle of the face is not an edge.");
+            yield return BrushEdge(finish, "Head", 6);
+            Assert.That(state.GetPart("Head").HasEdgeCells, Is.True, "A short stroke dyes only what is under the brush.");
+            Assert.That(JsonUtility.FromJson<ToyState>(JsonUtility.ToJson(state)).GetPart("Head").EdgeCells, Is.EqualTo(state.GetPart("Head").EdgeCells));
+            yield return BrushEdge(finish, "Head", EdgePaint.SIDE);
             Assert.That(state.GetPart("Head").EdgeDye, Is.Not.Empty);
+            Assert.That(state.GetPart("Head").HasEdgeCells, Is.False);
 
             finish.SelectTab(2);
             yield return Click(HeadPoint(finish, 0f, -1.3f));
@@ -162,6 +169,28 @@ namespace Core.Tests
             string joints = string.Join(" ", state.Parts.Where(part => part.Attached).Select(part => part.Joint.Offsets.Length));
             Debug.Log($"[WorkshopTests] {blueprint}: quality {state.Quality:0.00}, stitches {state.Parts.Sum(part => part.Seam.Offsets.Length)}, joints {joints}.");
             Assert.That(state.Parts.Where(part => part.Attached).All(part => part.Joint.Offsets.Length >= 6), Is.True, "Every joint must be sewn around.");
+        }
+
+        /// <summary>У каждой выкройки кистью можно окрасить торцы всех частей — иначе заказ «все края» невыполним.</summary>
+        [UnityTest, Timeout(100000)]
+        public IEnumerator Brush_DyesEveryPart([Values("monster", "ghost", "mushroom", "fish", "bunny", "cat", "bear", "owl", "moth", "dragon")] string blueprint)
+        {
+            yield return Open(blueprint);
+            CraftSession session = _flow.Session;
+            GameStoryTests.Fill(session.State, session.Blueprint, session.Leathers[0].Id);
+            _flow.Begin(session, WorkshopFlow.STAGE_COUNT - 1);
+            var finish = (FinishStage)_flow.Stage;
+            finish.SelectTab(0);
+            float start = Time.time;
+            yield return Until(() => Time.time - start > 1.5f, "Camera", 3f);
+
+            foreach (ToyPart part in session.Blueprint.Parts)
+            {
+                yield return BrushEdge(finish, part.Id, EdgePaint.SIDE);
+                Assert.That(session.State.GetPart(part.Id).EdgeDye, Is.Not.Empty, part.Id);
+            }
+
+            Debug.Log($"[WorkshopTests] {blueprint}: {session.Blueprint.Parts.Count} parts dyed in {Time.time - start:0} s of game time.");
         }
 
         [UnityTest, Timeout(60000)]
@@ -290,6 +319,37 @@ namespace Core.Tests
             // Лицо фигуры повёрнуто к камере: +X головы — слева на экране.
             Transform head = finish.Toy.Parts["Head"].transform;
             return _flow.Bench.ToScreen(head.TransformPoint(new Vector3(x, y, 0.5f)));
+        }
+
+        // Ведёт кистью вдоль края от макушки; если спереди видно не всё, поворачивает игрушку и продолжает.
+        private IEnumerator BrushEdge(FinishStage finish, string part, int cells)
+        {
+            PartState state = finish.Toy.State.GetPart(part);
+            for (int turn = 0; turn < 8 && string.IsNullOrEmpty(state.EdgeDye); turn++)
+            {
+                int cell = 0;
+                _robot.Override = current =>
+                {
+                    Vector2 at = _flow.Bench.ToScreen(finish.Toy.Parts[part].EdgePoint(cell, out _));
+                    bool near = Vector2.Distance(current.Position, at) < 1f;
+                    if (near && current.Pressed)
+                        cell++;
+                    return new PointerState { Position = at, Pressed = near || cell > 0 };
+                };
+                yield return Until(() => cell >= cells || !string.IsNullOrEmpty(state.EdgeDye), "Stroke", 30f);
+                if (cells < EdgePaint.SIDE)
+                    break;
+
+                float turned = 0f;
+                _robot.Override = current =>
+                {
+                    turned += 20f;
+                    return new PointerState { Position = current.Position + Vector2.right * 20f, Orbit = true };
+                };
+                yield return Until(() => turned >= 120f, "Turn", 5f);
+            }
+
+            _robot.Override = null;
         }
 
         private IEnumerator Click(Vector2 at)
